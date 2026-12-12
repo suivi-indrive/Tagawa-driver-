@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>inDrive &amp; Surplus Suivi</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Suivi Chauffeur</h1>
+      <p class="subtitle">Courses, dépenses &amp; calcul auto</p>
+    </div>
+    <div class="split-badge">
+      <label for="splitRatio">Ma part (%)</label>
+      <input type="number" id="splitRatio" value="60" min="1" max="100" />
+    </div>
+  </header>
+
+  <section id="weeklyPdfReport" class="pdf-report" aria-hidden="true"></section>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Période de récapitulation">
+      <button type="button" class="tab active" data-period="day">Jour</button>
+      <button type="button" class="tab" data-period="week">Semaine</button>
+      <button type="button" class="tab" data-period="month">Mois</button>
+    </nav>
+
+    <section class="kpis" aria-label="Indicateurs clés">
+      <div class="card">
+        <span class="label">Totalité des courses</span>
+        <strong id="kpiTotalCourses" class="value">0 Ar</strong>
+        <small id="kpiCoursesDetail">inDrive: 0 Ar • Surplus: 0 Ar</small>
+      </div>
+      <div class="card">
+        <span class="label">Surplus (hors inDrive)</span>
+        <strong id="kpiSurplus" class="value surplus">0 Ar</strong>
+        <small id="kpiSurplusCount">0 course(s) hors app</small>
+      </div>
+      <div class="card">
+        <span class="label">Total dépenses</span>
+        <strong id="kpiExpenses" class="value expense">-0 Ar</strong>
+        <small id="kpiExpenseBreakdown">Carb 0 · Repas 0 · Park 0 · Impr 0</small>
+      </div>
+      <div class="card highlight">
+        <span class="label">Net après dépenses</span>
+        <strong id="kpiNet" class="value net">0 Ar</strong>
+        <small id="kpiDriverShare">Ma part (60%): 0 Ar • Proprio (40%): 0 Ar</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Saisie &amp; calcul automatique</h2>
+      <form id="entryForm" class="form-grid">
+        <div class="field">
+          <label for="entryDate">Date</label>
+          <input type="date" id="entryDate" required />
+        </div>
+
+        <div class="field">
+          <label for="indriveAmount">Course inDrive (+ Ar)</label>
+          <input type="number" id="indriveAmount" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="surplusAmount">Surplus hors inDrive (+ Ar)</label>
+          <input type="number" id="surplusAmount" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="catCarburant">Carburant (- Ar)</label>
+          <input type="number" id="catCarburant" class="exp-input" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="catRepas">Repas (- Ar)</label>
+          <input type="number" id="catRepas" class="exp-input" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="catParking">Parking (- Ar)</label>
+          <input type="number" id="catParking" class="exp-input" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="catImprevu">Imprévu (- Ar)</label>
+          <input type="number" id="catImprevu" class="exp-input" min="0" step="100" placeholder="0" />
+        </div>
+
+        <div class="live-bar">
+          <span>Aperçu direct :</span>
+          <strong id="liveTotalCourses">Total: 0 Ar</strong>
+          <strong id="liveTotalExp" class="expense">Dépenses: -0 Ar</strong>
+          <strong id="liveNet" class="net">Net: 0 Ar</strong>
+        </div>
+
+        <button type="submit" id="saveBtn" class="btn-primary">Valider dans l'historique</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Répartition des dépenses (<span id="catPeriodLabel">Jour</span>)</h2>
+      <div id="categorySummary" class="cat-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Évolution (<span id="chartTitle">Jour</span>)</h2>
+      <canvas id="evolutionChart" height="190"></canvas>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-head">
+        <h2>Historique</h2>
+        <div class="actions-group">
+          <button id="exportPdfAllDaysBtn" type="button" class="btn-secondary-outline">PDF Tous les jours</button>
+          <button id="clearAllBtn" type="button" class="btn-danger-outline">Tout effacer</button>
+        </div>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="calc.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
