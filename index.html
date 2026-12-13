@@ -100,65 +100,6 @@
       }
     }
 
-    #login-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 999999;
-      background:
-        radial-gradient(circle at 25% 20%, rgba(59, 130, 246, 0.14), transparent 50%),
-        radial-gradient(circle at 80% 75%, rgba(34, 197, 94, 0.12), transparent 50%),
-        var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: background 0.35s ease;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: var(--shadow), inset 0 1px 0 var(--shine);
-      animation: rowAppear 0.35s ease-out;
-    }
-
-    .login-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--glass-sub);
-      border: 1px solid var(--border-soft);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .login-card h1 { margin: 0 0 6px; font-size: 22px; min-height: 28px; color: var(--text); }
-    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-    .auth-panel {
-      display: none;
-    }
-
-    .auth-panel.is-active {
-      display: block;
-      animation: rowAppear 0.24s ease-out;
-    }
-
-    .auth-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .field input,
@@ -232,21 +173,8 @@
     }
     .btn-full { width: 100%; padding: 11px; font-size: 14px; }
 
-    #login-error {
-      min-height: 18px;
-      margin-top: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--danger);
-      text-align: center;
-    }
-
-    #login-error.is-success {
-      color: var(--accent);
-    }
-
     #app-screen {
-      display: none;
+      display: block;
       max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 64px;
@@ -438,6 +366,37 @@
     .summary-box span { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .summary-box strong { font-size: 16px; color: var(--text); }
 
+    .daily-profit-history {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .daily-profit-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .daily-profit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .daily-profit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--glass-sub);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
     #export-status {
       font-size: 12px;
       font-weight: 600;
@@ -451,8 +410,7 @@
       .controls-bar,
       .add-section,
       .col-action,
-      #export-status,
-      #login-screen {
+      #export-status {
         display: none !important;
       }
       body,
@@ -463,6 +421,7 @@
       }
       .card,
       .summary-box,
+      .daily-profit-item,
       .hero-head,
       .topbar {
         position: static !important;
@@ -492,54 +451,6 @@
   </style>
 </head>
 <body>
-  <div id="login-screen">
-    <div class="login-card">
-      <span class="login-badge">ACCÈS PRIVÉ</span>
-      <h1 id="login-title">Connexion</h1>
-      <p id="login-desc">Entre tes identifiants pour accéder à la fiche de la journée et au calcul en Ariary.</p>
-
-      <div id="panel-signin" class="auth-panel is-active">
-        <div class="field">
-          <label for="login-user">Utilisateur</label>
-          <input id="login-user" type="text" autocomplete="username" placeholder="Identifiant" />
-        </div>
-
-        <div class="field">
-          <label for="login-pass">Mot de passe</label>
-          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Mot de passe" />
-        </div>
-
-        <button id="login-submit" type="button" class="btn btn-primary btn-full">Se connecter</button>
-        <div class="auth-actions-row">
-          <button id="show-signup-btn" type="button" class="btn btn-secondary">Créer un compte</button>
-          <button id="auth-theme-btn" type="button" class="btn btn-secondary">Couleur : Auto</button>
-        </div>
-      </div>
-
-      <div id="panel-signup" class="auth-panel">
-        <div class="field">
-          <label for="signup-user">Nouvel identifiant</label>
-          <input id="signup-user" type="text" autocomplete="username" placeholder="Ex : chauffeur2" />
-        </div>
-
-        <div class="field">
-          <label for="signup-pass">Mot de passe</label>
-          <input id="signup-pass" type="password" autocomplete="new-password" placeholder="Au moins 4 caractères" />
-        </div>
-
-        <div class="field">
-          <label for="signup-pass-confirm">Confirmer le mot de passe</label>
-          <input id="signup-pass-confirm" type="password" autocomplete="new-password" placeholder="Répète le mot de passe" />
-        </div>
-
-        <button id="signup-submit" type="button" class="btn btn-blue btn-full">Enregistrer le compte</button>
-        <button id="back-signin-btn" type="button" class="btn btn-secondary btn-full" style="margin-top:8px;">Retour à la connexion</button>
-      </div>
-
-      <div id="login-error"></div>
-    </div>
-  </div>
-
   <div id="app-screen">
     <div class="topbar">
       <div>
@@ -548,7 +459,6 @@
       </div>
       <div class="topbar-actions">
         <button id="pdf-btn" type="button" class="btn btn-primary">Exporter PDF</button>
-        <button id="logout-btn" type="button" class="btn btn-danger">Déconnexion</button>
       </div>
     </div>
 
@@ -685,6 +595,15 @@
           <span id="label-proprio">Part propriétaire (40%)</span>
           <strong id="sum-proprio">0 Ar</strong>
         </div>
+        <div class="summary-box">
+          <span>Total bénéfice tous les jours</span>
+          <strong id="sum-total-benefice" style="color:var(--accent);">0 Ar</strong>
+        </div>
+      </div>
+
+      <div class="daily-profit-history">
+        <div class="daily-profit-title">Bénéfice par jour enregistré</div>
+        <div id="daily-profit-list" class="daily-profit-list"></div>
       </div>
 
       <div id="export-status"></div>
@@ -692,29 +611,6 @@
   </div>
   <script>
     (function () {
-      const DEFAULT_USER = "tagawa";
-      const DEFAULT_PASS = "tagawa3441";
-
-      const loginScreen = document.getElementById("login-screen");
-      const appScreen = document.getElementById("app-screen");
-      const loginTitle = document.getElementById("login-title");
-      const loginDesc = document.getElementById("login-desc");
-      const panelSignin = document.getElementById("panel-signin");
-      const panelSignup = document.getElementById("panel-signup");
-      const showSignupBtn = document.getElementById("show-signup-btn");
-      const backSigninBtn = document.getElementById("back-signin-btn");
-      const authThemeBtn = document.getElementById("auth-theme-btn");
-
-      const loginUser = document.getElementById("login-user");
-      const loginPass = document.getElementById("login-pass");
-      const signupUser = document.getElementById("signup-user");
-      const signupPass = document.getElementById("signup-pass");
-      const signupPassConfirm = document.getElementById("signup-pass-confirm");
-      const signupSubmit = document.getElementById("signup-submit");
-
-      const loginError = document.getElementById("login-error");
-      const loginSubmit = document.getElementById("login-submit");
-      const logoutBtn = document.getElementById("logout-btn");
       const dateInput = document.getElementById("selected-date");
       const partInput = document.getElementById("part-percent");
       const exportStatus = document.getElementById("export-status");
@@ -728,75 +624,6 @@
       function writeStorage(key, val) {
         try { window.localStorage.setItem(key, val); } catch (e) {}
       }
-
-      function removeStorage(key) {
-        try { window.localStorage.removeItem(key); } catch (e) {}
-      }
-
-      function getAccounts() {
-        var list = [{ user: DEFAULT_USER, pass: DEFAULT_PASS }];
-        var raw = readStorage("driver_accounts_v1");
-        if (raw) {
-          try {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              parsed.forEach(function (acc) {
-                if (acc && typeof acc.user === "string" && typeof acc.pass === "string") {
-                  var exists = list.some(function (x) { return x.user === acc.user; });
-                  if (!exists) list.push({ user: acc.user, pass: acc.pass });
-                }
-              });
-            }
-          } catch (e) {}
-        }
-        return list;
-      }
-
-      function saveAccount(user, pass) {
-        var extra = [];
-        var raw = readStorage("driver_accounts_v1");
-        if (raw) {
-          try {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) extra = parsed;
-          } catch (e) {}
-        }
-        var updated = extra.filter(function (x) { return x.user !== user; });
-        updated.push({ user: user, pass: pass });
-        writeStorage("driver_accounts_v1", JSON.stringify(updated));
-      }
-
-      function setAuthMessage(msg, isSuccess) {
-        if (!loginError) return;
-        loginError.textContent = msg || "";
-        if (isSuccess) loginError.classList.add("is-success");
-        else loginError.classList.remove("is-success");
-      }
-
-      function switchAuthMode(mode) {
-        setAuthMessage("", false);
-        if (mode === "signup") {
-          panelSignin.classList.remove("is-active");
-          panelSignup.classList.add("is-active");
-          animateLetters(loginTitle, "Créer un compte", 28);
-          if (loginDesc) loginDesc.textContent = "Enregistre un nouvel identifiant et mot de passe sur cet appareil.";
-          if (signupUser) setTimeout(function () { signupUser.focus(); }, 60);
-        } else {
-          panelSignup.classList.remove("is-active");
-          panelSignin.classList.add("is-active");
-          animateLetters(loginTitle, "Connexion", 32);
-          if (loginDesc) loginDesc.textContent = "Entre tes identifiants pour accéder à la fiche de la journée et au calcul en Ariary.";
-          if (loginUser) setTimeout(function () { loginUser.focus(); }, 60);
-        }
-      }
-
-      showSignupBtn.addEventListener("click", function () {
-        switchAuthMode("signup");
-      });
-
-      backSigninBtn.addEventListener("click", function () {
-        switchAuthMode("signin");
-      });
 
       document.querySelectorAll(".toggle-section-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -832,20 +659,15 @@
         }
         if (chosen === "afternoon") document.body.classList.add("afternoon");
         if (chosen === "evening") document.body.classList.add("evening");
-        var label = modeLabels[mode] || "Couleur : Auto";
-        if (themeBtn) themeBtn.textContent = label;
-        if (authThemeBtn) authThemeBtn.textContent = label;
+        if (themeBtn) themeBtn.textContent = modeLabels[mode] || "Couleur : Auto";
       }
 
       applyColorMode("auto");
 
-      function cycleColorMode() {
+      themeBtn.addEventListener("click", function () {
         modeIndex = (modeIndex + 1) % modes.length;
         applyColorMode(modes[modeIndex]);
-      }
-
-      themeBtn.addEventListener("click", cycleColorMode);
-      if (authThemeBtn) authThemeBtn.addEventListener("click", cycleColorMode);
+      });
 
       function animateLetters(el, text, stepMs) {
         if (!el) return;
@@ -867,7 +689,6 @@
         });
       }
 
-      animateLetters(loginTitle, "Connexion", 32);
       animateLetters(document.getElementById("header-brand"), "Suivi Journalier", 25);
 
       function setGreeting() {
@@ -892,85 +713,6 @@
       let selectedDate = getTodayISO();
       let partPercent = 60;
 
-      function openAppScreen() {
-        loginScreen.style.display = "none";
-        appScreen.style.display = "block";
-        animateLetters(document.getElementById("header-brand"), "Suivi Journalier", 25);
-        setGreeting();
-        render();
-      }
-
-      function openLoginScreen() {
-        appScreen.style.display = "none";
-        loginScreen.style.display = "flex";
-        switchAuthMode("signin");
-      }
-
-      function checkCredentials() {
-        const u = (loginUser.value || "").trim();
-        const p = loginPass.value || "";
-        const accounts = getAccounts();
-        const matched = accounts.some(function (acc) {
-          return acc.user === u && acc.pass === p;
-        });
-
-        if (matched) {
-          writeStorage("driver_logged_in", "1");
-          setAuthMessage("", false);
-          loginPass.value = "";
-          openAppScreen();
-        } else {
-          setAuthMessage("Identifiant ou mot de passe incorrect.", false);
-        }
-      }
-
-      function handleSignup() {
-        const u = (signupUser.value || "").trim();
-        const p1 = signupPass.value || "";
-        const p2 = signupPassConfirm.value || "";
-
-        if (!u) {
-          setAuthMessage("Entre un identifiant.", false);
-          return;
-        }
-        if (p1.length < 4) {
-          setAuthMessage("Le mot de passe doit contenir au moins 4 caractères.", false);
-          return;
-        }
-        if (p1 !== p2) {
-          setAuthMessage("Les deux mots de passe ne correspondent pas.", false);
-          return;
-        }
-
-        saveAccount(u, p1);
-        signupUser.value = "";
-        signupPass.value = "";
-        signupPassConfirm.value = "";
-        switchAuthMode("signin");
-        if (loginUser) loginUser.value = u;
-        setAuthMessage("Compte créé. Tu peux maintenant te connecter.", true);
-      }
-
-      loginSubmit.addEventListener("click", checkCredentials);
-      loginPass.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") checkCredentials();
-      });
-      loginUser.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") checkCredentials();
-      });
-
-      signupSubmit.addEventListener("click", handleSignup);
-      signupPassConfirm.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") handleSignup();
-      });
-
-      logoutBtn.addEventListener("click", function () {
-        removeStorage("driver_logged_in");
-        loginUser.value = "";
-        loginPass.value = "";
-        openLoginScreen();
-      });
-
       const savedEntries = readStorage("driver_daily_entries_v1");
       if (savedEntries) {
         try {
@@ -986,12 +728,7 @@
 
       dateInput.value = selectedDate;
       partInput.value = partPercent;
-
-      if (readStorage("driver_logged_in") === "1") {
-        openAppScreen();
-      } else {
-        openLoginScreen();
-      }
+      render();
 
       dateInput.addEventListener("change", function () {
         selectedDate = dateInput.value || getTodayISO();
@@ -1039,6 +776,8 @@
         var sumMaPart = document.getElementById("sum-ma-part");
         var labelProprio = document.getElementById("label-proprio");
         var sumProprio = document.getElementById("sum-proprio");
+        var sumTotalBenefice = document.getElementById("sum-total-benefice");
+        var dailyProfitList = document.getElementById("daily-profit-list");
 
         var cleanRows = "";
         if (rowsEl) {
@@ -1050,6 +789,14 @@
           cleanRows = temp.innerHTML;
         }
 
+        var dailyItemsHtml = "";
+        if (dailyProfitList) {
+          var items = dailyProfitList.querySelectorAll(".daily-profit-item");
+          items.forEach(function (it) {
+            dailyItemsHtml += "<div class='box'>" + it.textContent + "</div>";
+          });
+        }
+
         return (
           "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'>" +
           "<meta name='viewport' content='width=device-width, initial-scale=1.0'>" +
@@ -1057,6 +804,7 @@
           "<style>" +
           "body{font-family:sans-serif;padding:20px;color:#111;background:#fff;}" +
           "h1{margin:0 0 4px;font-size:20px;}" +
+          "h2{margin:16px 0 8px;font-size:16px;}" +
           ".sub{color:#555;font-size:13px;margin-bottom:14px;}" +
           "table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;}" +
           "th,td{border-bottom:1px solid #ccc;padding:8px;text-align:left;}" +
@@ -1078,9 +826,13 @@
           "<div class='box'><strong>Net de la journée :</strong> " + (sumNet ? sumNet.textContent : "0 Ar") + "</div>" +
           "<div class='box'><strong>" + (labelMaPart ? labelMaPart.textContent : "Ta part") + " :</strong> " + (sumMaPart ? sumMaPart.textContent : "0 Ar") + "</div>" +
           "<div class='box'><strong>" + (labelProprio ? labelProprio.textContent : "Part propriétaire") + " :</strong> " + (sumProprio ? sumProprio.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>Total bénéfice tous les jours :</strong> " + (sumTotalBenefice ? sumTotalBenefice.textContent : "0 Ar") + "</div>" +
+          "<h2>Bénéfice par jour enregistré</h2>" +
+          dailyItemsHtml +
           "</body></html>"
         );
       }
+
       document.getElementById("pdf-btn").addEventListener("click", function () {
         if (exportStatus) exportStatus.textContent = "Préparation du PDF de la journée...";
         try {
@@ -1152,40 +904,82 @@
         });
       });
 
+      function computeDayTotals(dayList) {
+        let indrive = 0;
+        let surplus = 0;
+        let depenses = 0;
+
+        dayList.forEach(function (item) {
+          const amt = Number(item.amount) || 0;
+          if (item.type === "indrive") indrive += amt;
+          else if (item.type === "surplus") surplus += amt;
+          else if (item.type === "depense") depenses += amt;
+        });
+
+        const net = indrive + surplus - depenses;
+        const maPart = (net * partPercent) / 100;
+        const proprietaire = net - maPart;
+
+        return {
+          indrive: indrive,
+          surplus: surplus,
+          depenses: depenses,
+          net: net,
+          maPart: maPart,
+          proprietaire: proprietaire
+        };
+      }
+
       function render() {
         const dayEntries = entries.filter(function (item) {
           return item.day === selectedDate;
         });
 
-        let indriveTotal = 0;
-        let surplusTotal = 0;
-        let depensesTotal = 0;
+        const dayTotals = computeDayTotals(dayEntries);
+        const proprioPercent = 100 - partPercent;
 
-        dayEntries.forEach(function (item) {
-          const amt = Number(item.amount) || 0;
-          if (item.type === "indrive") indriveTotal += amt;
-          else if (item.type === "surplus") surplusTotal += amt;
-          else if (item.type === "depense") depensesTotal += amt;
+        const byDayMap = {};
+        entries.forEach(function (item) {
+          const d = item.day || getTodayISO();
+          if (!byDayMap[d]) byDayMap[d] = [];
+          byDayMap[d].push(item);
         });
 
-        const netTotal = indriveTotal + surplusTotal - depensesTotal;
-        const maPart = (netTotal * partPercent) / 100;
-        const proprietaire = netTotal - maPart;
-        const proprioPercent = 100 - partPercent;
+        const sortedDays = Object.keys(byDayMap).sort().reverse();
+        let totalBeneficeTousJours = 0;
+
+        const dailyListHtml = sortedDays.map(function (d) {
+          const t = computeDayTotals(byDayMap[d]);
+          totalBeneficeTousJours += t.maPart;
+          return (
+            '<div class="daily-profit-item">' +
+              "<span>" + formatDisplayDate(d) + " (Net : " + formatAr(t.net) + ")</span>" +
+              '<strong style="color:var(--accent);">' + formatAr(t.maPart) + "</strong>" +
+            "</div>"
+          );
+        }).join("");
 
         document.getElementById("report-date-label").textContent =
           "Journée : " + formatDisplayDate(selectedDate);
         document.getElementById("report-count-label").textContent =
           dayEntries.length + (dayEntries.length > 1 ? " lignes ajoutées" : " ligne ajoutée");
 
-        document.getElementById("sum-indrive").textContent = formatAr(indriveTotal);
-        document.getElementById("sum-surplus").textContent = formatAr(surplusTotal);
-        document.getElementById("sum-depenses").textContent = formatAr(depensesTotal);
-        document.getElementById("sum-net").textContent = formatAr(netTotal);
+        document.getElementById("sum-indrive").textContent = formatAr(dayTotals.indrive);
+        document.getElementById("sum-surplus").textContent = formatAr(dayTotals.surplus);
+        document.getElementById("sum-depenses").textContent = formatAr(dayTotals.depenses);
+        document.getElementById("sum-net").textContent = formatAr(dayTotals.net);
         document.getElementById("label-ma-part").textContent = "Ta part (" + partPercent + "%)";
-        document.getElementById("sum-ma-part").textContent = formatAr(maPart);
+        document.getElementById("sum-ma-part").textContent = formatAr(dayTotals.maPart);
         document.getElementById("label-proprio").textContent = "Part propriétaire (" + proprioPercent + "%)";
-        document.getElementById("sum-proprio").textContent = formatAr(proprietaire);
+        document.getElementById("sum-proprio").textContent = formatAr(dayTotals.proprietaire);
+        document.getElementById("sum-total-benefice").textContent = formatAr(totalBeneficeTousJours);
+
+        const dailyListEl = document.getElementById("daily-profit-list");
+        if (dailyListEl) {
+          dailyListEl.innerHTML = sortedDays.length > 0
+            ? dailyListHtml
+            : '<div class="stat-sub">Aucun bénéfice journalier enregistré pour le moment.</div>';
+        }
 
         const tbody = document.getElementById("pdf-rows");
         if (dayEntries.length === 0) {
