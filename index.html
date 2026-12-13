@@ -3,29 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tagawa Driver — Suivi Journalier &amp; PDF</title>
+  <title>Suivi Journalier &amp; Partage Ariary</title>
   <style>
     :root {
-      --bg: #070d19;
-      --card: #0f172a;
-      --card-2: #162033;
-      --border: #1e293b;
+      --bg: #090e1a;
+      --glass: rgba(18, 27, 45, 0.72);
+      --glass-strong: rgba(22, 33, 55, 0.86);
+      --glass-sub: rgba(27, 40, 66, 0.65);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --blue: #2563eb;
-      --amber: #f59e0b;
-      --danger: #ef4444;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --shine: rgba(255, 255, 255, 0.14);
     }
 
-    body.light {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --card-2: #f8fafc;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
+    body.afternoon {
+      --bg: #141210;
+      --glass: rgba(34, 30, 26, 0.74);
+      --glass-strong: rgba(42, 37, 32, 0.88);
+      --glass-sub: rgba(50, 44, 38, 0.68);
+      --border: rgba(255, 248, 235, 0.15);
+      --border-soft: rgba(255, 248, 235, 0.08);
+      --text: #faf7f2;
+      --muted: #d6cfc2;
+      --accent: #2dd4bf;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shine: rgba(255, 248, 235, 0.14);
+    }
+
+    body.evening {
+      --bg: #060911;
+      --glass: rgba(13, 19, 33, 0.78);
+      --glass-strong: rgba(17, 25, 43, 0.9);
+      --glass-sub: rgba(21, 31, 52, 0.7);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-soft: rgba(255, 255, 255, 0.07);
+      --text: #f1f5f9;
+      --muted: #b8c7dc;
+      --accent: #4ade80;
+      --blue: #93c5fd;
+      --amber: #fcd34d;
+      --danger: #fca5a5;
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+      --shine: rgba(255, 255, 255, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -33,66 +61,131 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(34, 197, 94, 0.1), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .char-wave {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: letterSettle 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .char-space {
+      display: inline-block;
+      width: 0.3em;
+    }
+
+    @keyframes letterSettle {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rowAppear {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     #login-screen {
       position: fixed;
       inset: 0;
       z-index: 999999;
-      background: radial-gradient(circle at top, #132238 0%, #070d19 70%);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(59, 130, 246, 0.14), transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(34, 197, 94, 0.12), transparent 50%),
+        var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      transition: background 0.35s ease;
     }
 
     .login-card {
       width: 100%;
-      max-width: 380px;
-      background: var(--card);
+      max-width: 390px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--shine);
+      animation: rowAppear 0.35s ease-out;
     }
 
     .login-badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 10px;
+      color: var(--accent);
+      background: var(--glass-sub);
+      border: 1px solid var(--border-soft);
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
-    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; min-height: 28px; color: var(--text); }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .auth-panel {
+      display: none;
+    }
+
+    .auth-panel.is-active {
+      display: block;
+      animation: rowAppear 0.24s ease-out;
+    }
+
+    .auth-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
 
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .field input,
     .field select {
       width: 100%;
       padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--glass-sub);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--text);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .field input:focus,
-    .field select:focus { border-color: var(--accent); }
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
 
     .btn {
-      border: none;
-      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
       padding: 10px 14px;
       font-weight: 700;
       font-size: 13px;
@@ -101,26 +194,55 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: inset 0 1px 0 var(--shine), 0 6px 14px rgba(0, 0, 0, 0.24);
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-blue { background: var(--blue); color: #ffffff; }
-    .btn-amber { background: var(--amber); color: #0f172a; }
-    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s ease;
+      pointer-events: none;
     }
-    .btn-full { width: 100%; padding: 12px; font-size: 14px; }
+
+    .btn:hover::after { left: 130%; }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: rgba(22, 163, 74, 0.92); color: #ffffff; }
+    .btn-blue { background: rgba(37, 99, 235, 0.92); color: #ffffff; }
+    .btn-amber { background: rgba(217, 119, 6, 0.92); color: #ffffff; }
+    .btn-secondary {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+    .btn-full { width: 100%; padding: 11px; font-size: 14px; }
 
     #login-error {
       min-height: 18px;
       margin-top: 12px;
       font-size: 13px;
-      color: #f87171;
+      font-weight: 600;
+      color: var(--danger);
       text-align: center;
+    }
+
+    #login-error.is-success {
+      color: var(--accent);
     }
 
     #app-screen {
@@ -128,23 +250,45 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 64px;
+      animation: rowAppear 0.3s ease-out;
     }
 
     .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--shine);
+      margin-bottom: 16px;
     }
 
-    .brand-title { font-size: 20px; font-weight: 800; margin: 0; }
+    .brand-title { font-size: 20px; font-weight: 800; margin: 0; color: var(--text); }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .hero-head h2 { margin: 0 0 6px; font-size: 24px; }
-    .hero-head p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .hero-head {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--shine);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero-head h2 { margin: 0 0 4px; font-size: 20px; min-height: 26px; color: var(--text); }
+    .hero-head p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 
     .controls-bar {
       display: flex;
@@ -158,18 +302,23 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--card);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--shine);
       border-radius: 12px;
       padding: 7px 12px;
       font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .part-box input {
       padding: 5px 8px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
+      border: 1px solid var(--border-soft);
+      background: var(--glass-sub);
       color: var(--text);
       font-weight: 700;
       text-align: center;
@@ -177,36 +326,62 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--shine);
+      border-radius: 20px;
+      padding: 16px 18px;
       margin-bottom: 14px;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .section-toggle-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .card-header-tag {
       display: inline-block;
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      background: var(--glass-sub);
+      border: 1px solid var(--border-soft);
     }
 
-    .tag-indrive { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
-    .tag-surplus { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .tag-depense { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .tag-indrive { color: var(--blue); }
+    .tag-surplus { color: var(--amber); }
+    .tag-depense { color: var(--danger); }
 
-    .stat-label { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .stat-label { font-size: 15px; font-weight: 700; margin-top: 8px; margin-bottom: 3px; color: var(--text); }
     .stat-sub { font-size: 13px; color: var(--muted); }
+
+    .section-form-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      animation: rowAppear 0.24s ease-out;
+    }
+
+    .section-form-panel.is-open {
+      display: block;
+    }
 
     .pdf-sheet-head {
       display: flex;
@@ -216,7 +391,7 @@
       gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .pdf-table {
@@ -229,25 +404,20 @@
     .pdf-table th,
     .pdf-table td {
       padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
       text-align: left;
+      color: var(--text);
     }
 
-    .pdf-table th {
-      font-size: 12px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
+    .pdf-table tbody tr { animation: rowAppear 0.25s ease-out; }
+    .pdf-table tbody tr:hover { background: var(--glass-sub); }
+    .pdf-table th { font-size: 12px; font-weight: 700; color: var(--muted); }
     .pdf-table td.num,
-    .pdf-table th.num {
-      text-align: right;
-      white-space: nowrap;
-    }
+    .pdf-table th.num { text-align: right; white-space: nowrap; }
 
-    .amount-indrive { color: #60a5fa; font-weight: 700; }
-    .amount-surplus { color: #fbbf24; font-weight: 700; }
-    .amount-depense { color: #f87171; font-weight: 700; }
+    .amount-indrive { color: var(--blue); font-weight: 700; }
+    .amount-surplus { color: var(--amber); font-weight: 700; }
+    .amount-depense { color: var(--danger); font-weight: 700; }
 
     .summary-strip {
       display: grid;
@@ -256,18 +426,22 @@
     }
 
     .summary-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--glass-sub);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 var(--shine);
+      border-radius: 14px;
       padding: 11px;
     }
 
-    .summary-box span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .summary-box strong { font-size: 16px; }
+    .summary-box span { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .summary-box strong { font-size: 16px; color: var(--text); }
 
     #export-status {
       font-size: 12px;
-      color: #34d399;
+      font-weight: 600;
+      color: var(--accent);
       margin-top: 8px;
       min-height: 16px;
     }
@@ -281,15 +455,23 @@
       #login-screen {
         display: none !important;
       }
-      body {
+      body,
+      body.afternoon,
+      body.evening {
         background: #ffffff !important;
         color: #000000 !important;
       }
       .card,
-      .summary-box {
-        border: 1px solid #94a3b8 !important;
-        background: #ffffff !important;
+      .summary-box,
+      .hero-head,
+      .topbar {
+        position: static !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         box-shadow: none !important;
+        transform: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
       }
       .pdf-table th,
       .pdf-table td {
@@ -301,34 +483,69 @@
       .amount-depense {
         color: #000000 !important;
       }
+      .char-wave {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body>
   <div id="login-screen">
     <div class="login-card">
-      <span class="login-badge">ACCÈS SÉCURISÉ</span>
-      <h1>Tagawa Driver</h1>
-      <p>Connectez-vous pour saisir la journée et exporter la fiche PDF.</p>
+      <span class="login-badge">ACCÈS PRIVÉ</span>
+      <h1 id="login-title">Connexion</h1>
+      <p id="login-desc">Entre tes identifiants pour accéder à la fiche de la journée et au calcul en Ariary.</p>
 
-      <div class="field">
-        <label for="login-user">Utilisateur</label>
-        <input id="login-user" type="text" autocomplete="username" placeholder="Nom d'utilisateur" />
+      <div id="panel-signin" class="auth-panel is-active">
+        <div class="field">
+          <label for="login-user">Utilisateur</label>
+          <input id="login-user" type="text" autocomplete="username" placeholder="Identifiant" />
+        </div>
+
+        <div class="field">
+          <label for="login-pass">Mot de passe</label>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Mot de passe" />
+        </div>
+
+        <button id="login-submit" type="button" class="btn btn-primary btn-full">Se connecter</button>
+        <div class="auth-actions-row">
+          <button id="show-signup-btn" type="button" class="btn btn-secondary">Créer un compte</button>
+          <button id="auth-theme-btn" type="button" class="btn btn-secondary">Couleur : Auto</button>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="login-pass">Mot de passe</label>
-        <input id="login-pass" type="password" autocomplete="current-password" placeholder="Mot de passe" />
+      <div id="panel-signup" class="auth-panel">
+        <div class="field">
+          <label for="signup-user">Nouvel identifiant</label>
+          <input id="signup-user" type="text" autocomplete="username" placeholder="Ex : chauffeur2" />
+        </div>
+
+        <div class="field">
+          <label for="signup-pass">Mot de passe</label>
+          <input id="signup-pass" type="password" autocomplete="new-password" placeholder="Au moins 4 caractères" />
+        </div>
+
+        <div class="field">
+          <label for="signup-pass-confirm">Confirmer le mot de passe</label>
+          <input id="signup-pass-confirm" type="password" autocomplete="new-password" placeholder="Répète le mot de passe" />
+        </div>
+
+        <button id="signup-submit" type="button" class="btn btn-blue btn-full">Enregistrer le compte</button>
+        <button id="back-signin-btn" type="button" class="btn btn-secondary btn-full" style="margin-top:8px;">Retour à la connexion</button>
       </div>
 
-      <button id="login-submit" type="button" class="btn btn-primary btn-full">Se connecter</button>
       <div id="login-error"></div>
     </div>
   </div>
 
   <div id="app-screen">
     <div class="topbar">
-      <h1 class="brand-title">Tagawa Driver</h1>
+      <div>
+        <h1 class="brand-title" id="header-brand">Suivi Journalier</h1>
+        <div class="brand-sub">Saisie du jour et partage en Ariary</div>
+      </div>
       <div class="topbar-actions">
         <button id="pdf-btn" type="button" class="btn btn-primary">Exporter PDF</button>
         <button id="logout-btn" type="button" class="btn btn-danger">Déconnexion</button>
@@ -336,64 +553,88 @@
     </div>
 
     <div class="hero-head">
-      <h2>Fiche Journalière &amp; Partage Ariary</h2>
-      <p>Chaque montant ajouté pour la journée s'inscrit directement dans la fiche PDF du jour (sans cumul des jours précédents).</p>
+      <h2 id="greeting-title">Bonjour</h2>
+      <p>Ouvre la section voulue pour ajouter une ligne, puis retrouve tout sur la fiche du jour prête pour le PDF.</p>
     </div>
 
     <div class="controls-bar">
       <div class="part-box">
-        <label for="selected-date">Date du rapport</label>
+        <label for="selected-date">Journée du</label>
         <input id="selected-date" type="date" />
       </div>
 
       <div class="part-box">
-        <label for="part-percent">Ma part (%)</label>
+        <label for="part-percent">Ta part (%)</label>
         <input id="part-percent" type="number" min="0" max="100" value="60" style="width:60px;" />
       </div>
 
-      <button id="theme-btn" type="button" class="btn btn-secondary" title="Changer le thème">☀️</button>
+      <button id="theme-btn" type="button" class="btn btn-secondary">Couleur : Auto</button>
     </div>
 
     <div class="grid-3 add-section">
       <div class="card">
-        <span class="card-header-tag tag-indrive">1. Course inDrive</span>
-        <div class="quick-add-box" data-type="indrive">
-          <div class="field">
-            <label>Montant course inDrive (Ar)</label>
-            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 12000" />
+        <div class="section-toggle-head">
+          <span class="card-header-tag tag-indrive">Courses inDrive</span>
+          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-indrive">+ Saisir</button>
+        </div>
+        <div class="stat-label">Courses inDrive</div>
+        <div class="stat-sub">Montant encaissé sur l'application</div>
+
+        <div id="panel-indrive" class="section-form-panel">
+          <div class="quick-add-box" data-type="indrive">
+            <div class="field">
+              <label>Montant (Ar)</label>
+              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 12000" />
+            </div>
+            <button type="button" class="btn btn-blue btn-full quick-add-btn">Ajouter la course</button>
           </div>
-          <button type="button" class="btn btn-blue btn-full quick-add-btn">+ Ajouter sur la fiche</button>
         </div>
       </div>
 
       <div class="card">
-        <span class="card-header-tag tag-surplus">2. Surplus hors app</span>
-        <div class="quick-add-box" data-type="surplus">
-          <div class="field">
-            <label>Montant surplus (Ar)</label>
-            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 15000" />
+        <div class="section-toggle-head">
+          <span class="card-header-tag tag-surplus">Surplus hors app</span>
+          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-surplus">+ Saisir</button>
+        </div>
+        <div class="stat-label">Surplus hors app</div>
+        <div class="stat-sub">Course directe ou pourboire</div>
+
+        <div id="panel-surplus" class="section-form-panel">
+          <div class="quick-add-box" data-type="surplus">
+            <div class="field">
+              <label>Montant (Ar)</label>
+              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 15000" />
+            </div>
+            <button type="button" class="btn btn-amber btn-full quick-add-btn">Ajouter le surplus</button>
           </div>
-          <button type="button" class="btn btn-amber btn-full quick-add-btn">+ Ajouter sur la fiche</button>
         </div>
       </div>
 
       <div class="card">
-        <span class="card-header-tag tag-depense">3. Dépense</span>
-        <div class="quick-add-box" data-type="depense">
-          <div class="field">
-            <label>Catégorie de dépense</label>
-            <select class="expense-category">
-              <option value="repas">Repas</option>
-              <option value="parking">Parking</option>
-              <option value="imprevu">Imprévu</option>
-              <option value="carburant">Carburant</option>
-            </select>
+        <div class="section-toggle-head">
+          <span class="card-header-tag tag-depense">Dépenses</span>
+          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-depense">+ Saisir</button>
+        </div>
+        <div class="stat-label">Dépenses du jour</div>
+        <div class="stat-sub">Repas, parking, imprévu ou carburant</div>
+
+        <div id="panel-depense" class="section-form-panel">
+          <div class="quick-add-box" data-type="depense">
+            <div class="field">
+              <label>Catégorie de dépense</label>
+              <select class="expense-category">
+                <option value="repas">Repas</option>
+                <option value="parking">Parking</option>
+                <option value="imprevu">Imprévu</option>
+                <option value="carburant">Carburant</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Montant (Ar)</label>
+              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 20000" />
+            </div>
+            <button type="button" class="btn btn-danger btn-full quick-add-btn">Ajouter la dépense</button>
           </div>
-          <div class="field">
-            <label>Montant dépense (Ar)</label>
-            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 20000" />
-          </div>
-          <button type="button" class="btn btn-danger btn-full quick-add-btn">- Ajouter sur la fiche</button>
         </div>
       </div>
     </div>
@@ -401,19 +642,19 @@
     <div class="card" id="pdf-report-card">
       <div class="pdf-sheet-head">
         <div>
-          <div class="stat-label" style="margin:0;">Relevé journalier — Tagawa Driver</div>
-          <div id="report-date-label" class="stat-sub">Date : —</div>
+          <div class="stat-label" style="margin:0;">Fiche du jour prête pour le PDF</div>
+          <div id="report-date-label" class="stat-sub">Journée : —</div>
         </div>
-        <div id="report-count-label" class="stat-sub">0 ligne(s)</div>
+        <div id="report-count-label" class="stat-sub">0 ligne ajoutée</div>
       </div>
 
       <table class="pdf-table">
         <thead>
           <tr>
             <th>Heure</th>
-            <th>Rubrique</th>
-            <th class="num">Montant (Ar)</th>
-            <th class="num col-action">Action</th>
+            <th>Détail</th>
+            <th class="num">Montant</th>
+            <th class="num col-action">Retirer</th>
           </tr>
         </thead>
         <tbody id="pdf-rows"></tbody>
@@ -421,24 +662,24 @@
 
       <div class="summary-strip">
         <div class="summary-box">
-          <span>Total Courses inDrive</span>
+          <span>Courses inDrive</span>
           <strong id="sum-indrive">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span>Total Surplus hors app</span>
+          <span>Surplus hors app</span>
           <strong id="sum-surplus">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span>Total Dépenses</span>
+          <span>Dépenses</span>
           <strong id="sum-depenses">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span>Net du jour</span>
+          <span>Net de la journée</span>
           <strong id="sum-net">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span id="label-ma-part">Ma part (60%)</span>
-          <strong id="sum-ma-part" style="color:#34d399;">0 Ar</strong>
+          <span id="label-ma-part">Ta part (60%)</span>
+          <strong id="sum-ma-part" style="color:var(--accent);">0 Ar</strong>
         </div>
         <div class="summary-box">
           <span id="label-proprio">Part propriétaire (40%)</span>
@@ -451,31 +692,34 @@
   </div>
   <script>
     (function () {
-      const VALID_USER = "tagawa";
-      const VALID_PASS = "tagawa3441";
+      const DEFAULT_USER = "tagawa";
+      const DEFAULT_PASS = "tagawa3441";
 
       const loginScreen = document.getElementById("login-screen");
       const appScreen = document.getElementById("app-screen");
+      const loginTitle = document.getElementById("login-title");
+      const loginDesc = document.getElementById("login-desc");
+      const panelSignin = document.getElementById("panel-signin");
+      const panelSignup = document.getElementById("panel-signup");
+      const showSignupBtn = document.getElementById("show-signup-btn");
+      const backSigninBtn = document.getElementById("back-signin-btn");
+      const authThemeBtn = document.getElementById("auth-theme-btn");
+
       const loginUser = document.getElementById("login-user");
       const loginPass = document.getElementById("login-pass");
+      const signupUser = document.getElementById("signup-user");
+      const signupPass = document.getElementById("signup-pass");
+      const signupPassConfirm = document.getElementById("signup-pass-confirm");
+      const signupSubmit = document.getElementById("signup-submit");
+
       const loginError = document.getElementById("login-error");
       const loginSubmit = document.getElementById("login-submit");
       const logoutBtn = document.getElementById("logout-btn");
       const dateInput = document.getElementById("selected-date");
       const partInput = document.getElementById("part-percent");
       const exportStatus = document.getElementById("export-status");
-
-      function getTodayISO() {
-        const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + day;
-      }
-
-      let entries = [];
-      let selectedDate = getTodayISO();
-      let partPercent = 60;
+      const greetingTitle = document.getElementById("greeting-title");
+      const themeBtn = document.getElementById("theme-btn");
 
       function readStorage(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -489,29 +733,222 @@
         try { window.localStorage.removeItem(key); } catch (e) {}
       }
 
+      function getAccounts() {
+        var list = [{ user: DEFAULT_USER, pass: DEFAULT_PASS }];
+        var raw = readStorage("driver_accounts_v1");
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              parsed.forEach(function (acc) {
+                if (acc && typeof acc.user === "string" && typeof acc.pass === "string") {
+                  var exists = list.some(function (x) { return x.user === acc.user; });
+                  if (!exists) list.push({ user: acc.user, pass: acc.pass });
+                }
+              });
+            }
+          } catch (e) {}
+        }
+        return list;
+      }
+
+      function saveAccount(user, pass) {
+        var extra = [];
+        var raw = readStorage("driver_accounts_v1");
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) extra = parsed;
+          } catch (e) {}
+        }
+        var updated = extra.filter(function (x) { return x.user !== user; });
+        updated.push({ user: user, pass: pass });
+        writeStorage("driver_accounts_v1", JSON.stringify(updated));
+      }
+
+      function setAuthMessage(msg, isSuccess) {
+        if (!loginError) return;
+        loginError.textContent = msg || "";
+        if (isSuccess) loginError.classList.add("is-success");
+        else loginError.classList.remove("is-success");
+      }
+
+      function switchAuthMode(mode) {
+        setAuthMessage("", false);
+        if (mode === "signup") {
+          panelSignin.classList.remove("is-active");
+          panelSignup.classList.add("is-active");
+          animateLetters(loginTitle, "Créer un compte", 28);
+          if (loginDesc) loginDesc.textContent = "Enregistre un nouvel identifiant et mot de passe sur cet appareil.";
+          if (signupUser) setTimeout(function () { signupUser.focus(); }, 60);
+        } else {
+          panelSignup.classList.remove("is-active");
+          panelSignin.classList.add("is-active");
+          animateLetters(loginTitle, "Connexion", 32);
+          if (loginDesc) loginDesc.textContent = "Entre tes identifiants pour accéder à la fiche de la journée et au calcul en Ariary.";
+          if (loginUser) setTimeout(function () { loginUser.focus(); }, 60);
+        }
+      }
+
+      showSignupBtn.addEventListener("click", function () {
+        switchAuthMode("signup");
+      });
+
+      backSigninBtn.addEventListener("click", function () {
+        switchAuthMode("signin");
+      });
+
+      document.querySelectorAll(".toggle-section-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-target");
+          var panel = targetId ? document.getElementById(targetId) : null;
+          if (!panel) return;
+          var isOpen = panel.classList.toggle("is-open");
+          btn.textContent = isOpen ? "Fermer" : "+ Saisir";
+          if (isOpen) {
+            var input = panel.querySelector(".quick-amount");
+            if (input) setTimeout(function () { input.focus(); }, 60);
+          }
+        });
+      });
+
+      const modes = ["auto", "morning", "afternoon", "evening"];
+      const modeLabels = {
+        auto: "Couleur : Auto",
+        morning: "Couleur : Matin",
+        afternoon: "Couleur : Après-midi",
+        evening: "Couleur : Soir"
+      };
+      let modeIndex = 0;
+
+      function applyColorMode(mode) {
+        document.body.classList.remove("afternoon", "evening");
+        var chosen = mode;
+        if (mode === "auto") {
+          var h = new Date().getHours();
+          if (h >= 12 && h < 18) chosen = "afternoon";
+          else if (h >= 18 || h < 6) chosen = "evening";
+          else chosen = "morning";
+        }
+        if (chosen === "afternoon") document.body.classList.add("afternoon");
+        if (chosen === "evening") document.body.classList.add("evening");
+        var label = modeLabels[mode] || "Couleur : Auto";
+        if (themeBtn) themeBtn.textContent = label;
+        if (authThemeBtn) authThemeBtn.textContent = label;
+      }
+
+      applyColorMode("auto");
+
+      function cycleColorMode() {
+        modeIndex = (modeIndex + 1) % modes.length;
+        applyColorMode(modes[modeIndex]);
+      }
+
+      themeBtn.addEventListener("click", cycleColorMode);
+      if (authThemeBtn) authThemeBtn.addEventListener("click", cycleColorMode);
+
+      function animateLetters(el, text, stepMs) {
+        if (!el) return;
+        const delayStep = stepMs || 22;
+        el.innerHTML = "";
+        const chars = Array.from(String(text || ""));
+        chars.forEach(function (ch, idx) {
+          if (ch === " ") {
+            const sp = document.createElement("span");
+            sp.className = "char-space";
+            el.appendChild(sp);
+          } else {
+            const span = document.createElement("span");
+            span.className = "char-wave";
+            span.style.animationDelay = (idx * delayStep) + "ms";
+            span.textContent = ch;
+            el.appendChild(span);
+          }
+        });
+      }
+
+      animateLetters(loginTitle, "Connexion", 32);
+      animateLetters(document.getElementById("header-brand"), "Suivi Journalier", 25);
+
+      function setGreeting() {
+        const h = new Date().getHours();
+        let phrase = "Bonjour";
+        if (h >= 18) {
+          phrase = "Bonsoir, faisons les comptes de la journée";
+        }
+        animateLetters(greetingTitle, phrase, 20);
+      }
+      setGreeting();
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      let entries = [];
+      let selectedDate = getTodayISO();
+      let partPercent = 60;
+
       function openAppScreen() {
         loginScreen.style.display = "none";
         appScreen.style.display = "block";
+        animateLetters(document.getElementById("header-brand"), "Suivi Journalier", 25);
+        setGreeting();
         render();
       }
 
       function openLoginScreen() {
         appScreen.style.display = "none";
         loginScreen.style.display = "flex";
+        switchAuthMode("signin");
       }
 
       function checkCredentials() {
         const u = (loginUser.value || "").trim();
         const p = loginPass.value || "";
+        const accounts = getAccounts();
+        const matched = accounts.some(function (acc) {
+          return acc.user === u && acc.pass === p;
+        });
 
-        if (u === VALID_USER && p === VALID_PASS) {
-          writeStorage("tagawa_logged_in", "1");
-          loginError.textContent = "";
+        if (matched) {
+          writeStorage("driver_logged_in", "1");
+          setAuthMessage("", false);
           loginPass.value = "";
           openAppScreen();
         } else {
-          loginError.textContent = "Utilisateur ou mot de passe incorrect.";
+          setAuthMessage("Identifiant ou mot de passe incorrect.", false);
         }
+      }
+
+      function handleSignup() {
+        const u = (signupUser.value || "").trim();
+        const p1 = signupPass.value || "";
+        const p2 = signupPassConfirm.value || "";
+
+        if (!u) {
+          setAuthMessage("Entre un identifiant.", false);
+          return;
+        }
+        if (p1.length < 4) {
+          setAuthMessage("Le mot de passe doit contenir au moins 4 caractères.", false);
+          return;
+        }
+        if (p1 !== p2) {
+          setAuthMessage("Les deux mots de passe ne correspondent pas.", false);
+          return;
+        }
+
+        saveAccount(u, p1);
+        signupUser.value = "";
+        signupPass.value = "";
+        signupPassConfirm.value = "";
+        switchAuthMode("signin");
+        if (loginUser) loginUser.value = u;
+        setAuthMessage("Compte créé. Tu peux maintenant te connecter.", true);
       }
 
       loginSubmit.addEventListener("click", checkCredentials);
@@ -522,14 +959,19 @@
         if (e.key === "Enter") checkCredentials();
       });
 
+      signupSubmit.addEventListener("click", handleSignup);
+      signupPassConfirm.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") handleSignup();
+      });
+
       logoutBtn.addEventListener("click", function () {
-        removeStorage("tagawa_logged_in");
+        removeStorage("driver_logged_in");
         loginUser.value = "";
         loginPass.value = "";
         openLoginScreen();
       });
 
-      const savedEntries = readStorage("tagawa_daily_entries_v1");
+      const savedEntries = readStorage("driver_daily_entries_v1");
       if (savedEntries) {
         try {
           const arr = JSON.parse(savedEntries);
@@ -537,7 +979,7 @@
         } catch (e) {}
       }
 
-      const savedPart = Number(readStorage("tagawa_part_v5"));
+      const savedPart = Number(readStorage("driver_part_v1"));
       if (!isNaN(savedPart) && savedPart >= 0 && savedPart <= 100) {
         partPercent = savedPart;
       }
@@ -545,7 +987,7 @@
       dateInput.value = selectedDate;
       partInput.value = partPercent;
 
-      if (readStorage("tagawa_logged_in") === "1") {
+      if (readStorage("driver_logged_in") === "1") {
         openAppScreen();
       } else {
         openLoginScreen();
@@ -562,49 +1004,20 @@
         if (val > 100) val = 100;
         partPercent = val;
         partInput.value = val;
-        writeStorage("tagawa_part_v5", String(val));
+        writeStorage("driver_part_v1", String(val));
         render();
-      });
-
-      document.getElementById("theme-btn").addEventListener("click", function () {
-        document.body.classList.toggle("light");
       });
 
       function formatAr(n) {
         return Math.round(n).toLocaleString("fr-FR") + " Ar";
       }
 
-      function asciiNum(n) {
-        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ar";
-      }
-
-      function escapePdfText(str) {
-        const map = {
-          "é": "e", "è": "e", "ê": "e", "ë": "e",
-          "à": "a", "â": "a", "ä": "a",
-          "î": "i", "ï": "i",
-          "ô": "o", "ö": "o",
-          "ù": "u", "û": "u", "ü": "u",
-          "ç": "c",
-          "É": "E", "È": "E", "Ê": "E",
-          "À": "A", "Â": "A",
-          "Î": "I", "Ô": "O", "Ù": "U", "Ç": "C",
-          "—": "-", "–": "-"
-        };
-        return String(str || "")
-          .replace(/[^\x20-\x7E\u00C0-\u00FF]/g, "")
-          .replace(/[\u00C0-\u00FF]/g, function (ch) { return map[ch] || " "; })
-          .replace(/\\/g, "\\\\")
-          .replace(/\(/g, "\\(")
-          .replace(/\)/g, "\\)");
-      }
-
       function getExpenseLabel(cat) {
-        if (cat === "repas") return "Depense - Repas";
-        if (cat === "parking") return "Depense - Parking";
-        if (cat === "imprevu") return "Depense - Imprevu";
-        if (cat === "carburant") return "Depense - Carburant";
-        return "Depense";
+        if (cat === "repas") return "Repas";
+        if (cat === "parking") return "Parking";
+        if (cat === "imprevu") return "Imprévu";
+        if (cat === "carburant") return "Carburant";
+        return "Dépense";
       }
 
       function formatDisplayDate(isoDay) {
@@ -615,124 +1028,95 @@
         return isoDay;
       }
 
-      function buildDailyPdfBlob(dayEntries, totals) {
-        const lines = [];
-        lines.push("TAGAWA DRIVER - RELEVE JOURNALIER");
-        lines.push("Date : " + formatDisplayDate(selectedDate));
-        lines.push("------------------------------------------------------------");
+      function buildPrintableHtml() {
+        var dateEl = document.getElementById("report-date-label");
+        var rowsEl = document.getElementById("pdf-rows");
+        var sumIndrive = document.getElementById("sum-indrive");
+        var sumSurplus = document.getElementById("sum-surplus");
+        var sumDepenses = document.getElementById("sum-depenses");
+        var sumNet = document.getElementById("sum-net");
+        var labelMaPart = document.getElementById("label-ma-part");
+        var sumMaPart = document.getElementById("sum-ma-part");
+        var labelProprio = document.getElementById("label-proprio");
+        var sumProprio = document.getElementById("sum-proprio");
 
-        if (dayEntries.length === 0) {
-          lines.push("Aucune operation enregistree pour cette date.");
-        } else {
-          dayEntries.forEach(function (item, idx) {
-            let label = "Course inDrive";
-            let sign = "+";
-            if (item.type === "surplus") {
-              label = "Surplus hors app";
-            } else if (item.type === "depense") {
-              label = getExpenseLabel(item.category);
-              sign = "-";
-            }
-            const rowText =
-              (idx + 1) + ". [" + (item.time || "--:--") + "] " + label + " : " + sign + asciiNum(item.amount);
-            lines.push(rowText);
+        var cleanRows = "";
+        if (rowsEl) {
+          var temp = document.createElement("tbody");
+          temp.innerHTML = rowsEl.innerHTML;
+          temp.querySelectorAll(".col-action, button").forEach(function (n) {
+            n.remove();
           });
+          cleanRows = temp.innerHTML;
         }
 
-        lines.push("------------------------------------------------------------");
-        lines.push("Total Courses inDrive : " + asciiNum(totals.indriveTotal));
-        lines.push("Total Surplus hors app: " + asciiNum(totals.surplusTotal));
-        lines.push("Total Depenses        : " + asciiNum(totals.depensesTotal));
-        lines.push("Net du jour           : " + asciiNum(totals.netTotal));
-        lines.push("Ma part (" + partPercent + "%)      : " + asciiNum(totals.maPart));
-        lines.push("Part proprietaire (" + (100 - partPercent) + "%): " + asciiNum(totals.proprietaire));
-
-        const streamParts = ["BT", "/F1 11 Tf", "40 790 Td", "15 TL"];
-        lines.forEach(function (line, i) {
-          if (i === 0) {
-            streamParts.push("/F1 14 Tf");
-            streamParts.push("(" + escapePdfText(line) + ") Tj");
-            streamParts.push("/F1 10 Tf");
-          } else {
-            streamParts.push("T*");
-            streamParts.push("(" + escapePdfText(line) + ") Tj");
-          }
-        });
-        streamParts.push("ET");
-        const contentStream = streamParts.join("\n");
-
-        const objects = [
-          "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
-          "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
-          "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n",
-          "4 0 obj << /Length " + contentStream.length + " >>\nstream\n" + contentStream + "\nendstream\nendobj\n",
-          "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n"
-        ];
-
-        let pdf = "%PDF-1.4\n";
-        const offsets = [0];
-        objects.forEach(function (obj) {
-          offsets.push(pdf.length);
-          pdf += obj;
-        });
-
-        const xrefStart = pdf.length;
-        pdf += "xref\n0 " + (objects.length + 1) + "\n";
-        pdf += "0000000000 65535 f \n";
-        for (let i = 1; i < offsets.length; i++) {
-          pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
-        }
-        pdf += "trailer << /Size " + (objects.length + 1) + " /Root 1 0 R >>\n";
-        pdf += "startxref\n" + xrefStart + "\n%%EOF";
-
-        return new Blob([pdf], { type: "application/pdf" });
+        return (
+          "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'>" +
+          "<meta name='viewport' content='width=device-width, initial-scale=1.0'>" +
+          "<title>Fiche du jour</title>" +
+          "<style>" +
+          "body{font-family:sans-serif;padding:20px;color:#111;background:#fff;}" +
+          "h1{margin:0 0 4px;font-size:20px;}" +
+          ".sub{color:#555;font-size:13px;margin-bottom:14px;}" +
+          "table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;}" +
+          "th,td{border-bottom:1px solid #ccc;padding:8px;text-align:left;}" +
+          "td:last-child,th:last-child{text-align:right;}" +
+          ".box{border:1px solid #ccc;border-radius:8px;padding:10px;margin-bottom:8px;}" +
+          "@media print{.no-print{display:none;}}" +
+          "</style></head><body>" +
+          "<div class='no-print' style='margin-bottom:12px;'>" +
+          "<button onclick='window.print()' style='padding:10px 16px;font-weight:bold;background:#16a34a;color:#fff;border:none;border-radius:8px;'>Enregistrer en PDF / Imprimer</button>" +
+          "</div>" +
+          "<h1>Fiche de la journée</h1>" +
+          "<div class='sub'>" + (dateEl ? dateEl.textContent : "") + "</div>" +
+          "<table><thead><tr><th>Heure</th><th>Détail</th><th>Montant</th></tr></thead><tbody>" +
+          cleanRows +
+          "</tbody></table>" +
+          "<div class='box'><strong>Courses inDrive :</strong> " + (sumIndrive ? sumIndrive.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>Surplus hors app :</strong> " + (sumSurplus ? sumSurplus.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>Dépenses :</strong> " + (sumDepenses ? sumDepenses.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>Net de la journée :</strong> " + (sumNet ? sumNet.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>" + (labelMaPart ? labelMaPart.textContent : "Ta part") + " :</strong> " + (sumMaPart ? sumMaPart.textContent : "0 Ar") + "</div>" +
+          "<div class='box'><strong>" + (labelProprio ? labelProprio.textContent : "Part propriétaire") + " :</strong> " + (sumProprio ? sumProprio.textContent : "0 Ar") + "</div>" +
+          "</body></html>"
+        );
       }
-
       document.getElementById("pdf-btn").addEventListener("click", function () {
-        const dayEntries = entries.filter(function (item) {
-          return item.day === selectedDate;
-        });
-
-        let indriveTotal = 0;
-        let surplusTotal = 0;
-        let depensesTotal = 0;
-
-        dayEntries.forEach(function (item) {
-          const amt = Number(item.amount) || 0;
-          if (item.type === "indrive") indriveTotal += amt;
-          else if (item.type === "surplus") surplusTotal += amt;
-          else if (item.type === "depense") depensesTotal += amt;
-        });
-
-        const netTotal = indriveTotal + surplusTotal - depensesTotal;
-        const maPart = (netTotal * partPercent) / 100;
-        const proprietaire = netTotal - maPart;
-
+        if (exportStatus) exportStatus.textContent = "Préparation du PDF de la journée...";
         try {
-          const blob = buildDailyPdfBlob(dayEntries, {
-            indriveTotal: indriveTotal,
-            surplusTotal: surplusTotal,
-            depensesTotal: depensesTotal,
-            netTotal: netTotal,
-            maPart: maPart,
-            proprietaire: proprietaire
-          });
-
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          const fileName = "Tagawa-Driver-" + selectedDate + ".pdf";
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-
-          exportStatus.textContent = "PDF journalier généré : " + fileName;
-        } catch (err) {
-          exportStatus.textContent = "Ouverture de l'aperçu d'impression...";
           window.print();
-        }
+        } catch (e) {}
+
+        setTimeout(function () {
+          try {
+            var win = window.open("", "_blank");
+            if (win && win.document) {
+              win.document.open();
+              win.document.write(buildPrintableHtml());
+              win.document.close();
+              setTimeout(function () {
+                try { win.print(); } catch (err2) {}
+              }, 300);
+              return;
+            }
+          } catch (err) {}
+
+          try {
+            var html = buildPrintableHtml();
+            var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "Fiche-" + selectedDate + ".html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            if (exportStatus) exportStatus.textContent = "Fiche téléchargée : Fiche-" + selectedDate + ".html";
+          } catch (err3) {
+            if (exportStatus) exportStatus.textContent = "Utilise le menu du navigateur pour enregistrer en PDF.";
+          }
+        }, 250);
       });
 
       document.querySelectorAll(".quick-add-btn").forEach(function (btn) {
@@ -762,7 +1146,7 @@
             amount: amount
           });
 
-          writeStorage("tagawa_daily_entries_v1", JSON.stringify(entries));
+          writeStorage("driver_daily_entries_v1", JSON.stringify(entries));
           amountInput.value = "";
           render();
         });
@@ -790,15 +1174,15 @@
         const proprioPercent = 100 - partPercent;
 
         document.getElementById("report-date-label").textContent =
-          "Date : " + formatDisplayDate(selectedDate);
+          "Journée : " + formatDisplayDate(selectedDate);
         document.getElementById("report-count-label").textContent =
-          dayEntries.length + " ligne(s) enregistrée(s)";
+          dayEntries.length + (dayEntries.length > 1 ? " lignes ajoutées" : " ligne ajoutée");
 
         document.getElementById("sum-indrive").textContent = formatAr(indriveTotal);
         document.getElementById("sum-surplus").textContent = formatAr(surplusTotal);
         document.getElementById("sum-depenses").textContent = formatAr(depensesTotal);
         document.getElementById("sum-net").textContent = formatAr(netTotal);
-        document.getElementById("label-ma-part").textContent = "Ma part (" + partPercent + "%)";
+        document.getElementById("label-ma-part").textContent = "Ta part (" + partPercent + "%)";
         document.getElementById("sum-ma-part").textContent = formatAr(maPart);
         document.getElementById("label-proprio").textContent = "Part propriétaire (" + proprioPercent + "%)";
         document.getElementById("sum-proprio").textContent = formatAr(proprietaire);
@@ -806,7 +1190,7 @@
         const tbody = document.getElementById("pdf-rows");
         if (dayEntries.length === 0) {
           tbody.innerHTML =
-            '<tr><td colspan="4" class="stat-sub">Aucune opération enregistrée pour cette date.</td></tr>';
+            '<tr><td colspan="4" class="stat-sub">Aucune ligne enregistrée pour cette journée.</td></tr>';
           return;
         }
 
@@ -819,7 +1203,7 @@
             label = "Surplus hors app";
             cls = "amount-surplus";
           } else if (item.type === "depense") {
-            label = getExpenseLabel(item.category).replace("Depense - ", "Dépense — ");
+            label = getExpenseLabel(item.category);
             cls = "amount-depense";
             sign = "- ";
           }
@@ -830,7 +1214,7 @@
               "<td>" + label + "</td>" +
               '<td class="num ' + cls + '">' + sign + formatAr(item.amount) + "</td>" +
               '<td class="num col-action">' +
-                '<button type="button" class="btn btn-danger delete-btn" data-id="' + item.id + '">Suppr.</button>' +
+                '<button type="button" class="btn btn-danger delete-btn" data-id="' + item.id + '">Retirer</button>' +
               "</td>" +
             "</tr>"
           );
@@ -840,7 +1224,7 @@
           btn.addEventListener("click", function () {
             const id = String(btn.getAttribute("data-id"));
             entries = entries.filter(function (x) { return String(x.id) !== id; });
-            writeStorage("tagawa_daily_entries_v1", JSON.stringify(entries));
+            writeStorage("driver_daily_entries_v1", JSON.stringify(entries));
             render();
           });
         });
