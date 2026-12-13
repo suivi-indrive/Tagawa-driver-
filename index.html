@@ -3,129 +3,849 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1120" />
-  <title>inDrive &amp; Surplus Suivi</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Tagawa Driver — Suivi Journalier &amp; PDF</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0f172a;
+      --card-2: #162033;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #2563eb;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: radial-gradient(circle at top, #132238 0%, #070d19 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus { border-color: var(--accent); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #0f172a; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .btn-full { width: 100%; padding: 12px; font-size: 14px; }
+
+    #login-error {
+      min-height: 18px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #f87171;
+      text-align: center;
+    }
+
+    #app-screen {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; margin: 0; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-head h2 { margin: 0 0 6px; font-size: 24px; }
+    .hero-head p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .part-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .part-box input {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-header-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-indrive { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .tag-surplus { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .tag-depense { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+
+    .stat-label { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .stat-sub { font-size: 13px; color: var(--muted); }
+
+    .pdf-sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pdf-table th,
+    .pdf-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .pdf-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pdf-table td.num,
+    .pdf-table th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .amount-indrive { color: #60a5fa; font-weight: 700; }
+    .amount-surplus { color: #fbbf24; font-weight: 700; }
+    .amount-depense { color: #f87171; font-weight: 700; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .summary-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .summary-box span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .summary-box strong { font-size: 16px; }
+
+    #export-status {
+      font-size: 12px;
+      color: #34d399;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    @media print {
+      .topbar-actions,
+      .controls-bar,
+      .add-section,
+      .col-action,
+      #export-status,
+      #login-screen {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card,
+      .summary-box {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+      }
+      .pdf-table th,
+      .pdf-table td {
+        border-bottom: 1px solid #cbd5e1 !important;
+        color: #000000 !important;
+      }
+      .amount-indrive,
+      .amount-surplus,
+      .amount-depense {
+        color: #000000 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Suivi Chauffeur</h1>
-      <p class="subtitle">Courses, dépenses &amp; calcul auto</p>
+  <div id="login-screen">
+    <div class="login-card">
+      <span class="login-badge">ACCÈS SÉCURISÉ</span>
+      <h1>Tagawa Driver</h1>
+      <p>Connectez-vous pour saisir la journée et exporter la fiche PDF.</p>
+
+      <div class="field">
+        <label for="login-user">Utilisateur</label>
+        <input id="login-user" type="text" autocomplete="username" placeholder="Nom d'utilisateur" />
+      </div>
+
+      <div class="field">
+        <label for="login-pass">Mot de passe</label>
+        <input id="login-pass" type="password" autocomplete="current-password" placeholder="Mot de passe" />
+      </div>
+
+      <button id="login-submit" type="button" class="btn btn-primary btn-full">Se connecter</button>
+      <div id="login-error"></div>
     </div>
-    <div class="split-badge">
-      <label for="splitRatio">Ma part (%)</label>
-      <input type="number" id="splitRatio" value="60" min="1" max="100" />
+  </div>
+
+  <div id="app-screen">
+    <div class="topbar">
+      <h1 class="brand-title">Tagawa Driver</h1>
+      <div class="topbar-actions">
+        <button id="pdf-btn" type="button" class="btn btn-primary">Exporter PDF</button>
+        <button id="logout-btn" type="button" class="btn btn-danger">Déconnexion</button>
+      </div>
     </div>
-  </header>
 
-  <section id="weeklyPdfReport" class="pdf-report" aria-hidden="true"></section>
+    <div class="hero-head">
+      <h2>Fiche Journalière &amp; Partage Ariary</h2>
+      <p>Chaque montant ajouté pour la journée s'inscrit directement dans la fiche PDF du jour (sans cumul des jours précédents).</p>
+    </div>
 
-  <main class="container">
-    <nav class="tabs" aria-label="Période de récapitulation">
-      <button type="button" class="tab active" data-period="day">Jour</button>
-      <button type="button" class="tab" data-period="week">Semaine</button>
-      <button type="button" class="tab" data-period="month">Mois</button>
-    </nav>
+    <div class="controls-bar">
+      <div class="part-box">
+        <label for="selected-date">Date du rapport</label>
+        <input id="selected-date" type="date" />
+      </div>
 
-    <section class="kpis" aria-label="Indicateurs clés">
+      <div class="part-box">
+        <label for="part-percent">Ma part (%)</label>
+        <input id="part-percent" type="number" min="0" max="100" value="60" style="width:60px;" />
+      </div>
+
+      <button id="theme-btn" type="button" class="btn btn-secondary" title="Changer le thème">☀️</button>
+    </div>
+
+    <div class="grid-3 add-section">
       <div class="card">
-        <span class="label">Totalité des courses</span>
-        <strong id="kpiTotalCourses" class="value">0 Ar</strong>
-        <small id="kpiCoursesDetail">inDrive: 0 Ar • Surplus: 0 Ar</small>
+        <span class="card-header-tag tag-indrive">1. Course inDrive</span>
+        <div class="quick-add-box" data-type="indrive">
+          <div class="field">
+            <label>Montant course inDrive (Ar)</label>
+            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 12000" />
+          </div>
+          <button type="button" class="btn btn-blue btn-full quick-add-btn">+ Ajouter sur la fiche</button>
+        </div>
       </div>
+
       <div class="card">
-        <span class="label">Surplus (hors inDrive)</span>
-        <strong id="kpiSurplus" class="value surplus">0 Ar</strong>
-        <small id="kpiSurplusCount">0 course(s) hors app</small>
+        <span class="card-header-tag tag-surplus">2. Surplus hors app</span>
+        <div class="quick-add-box" data-type="surplus">
+          <div class="field">
+            <label>Montant surplus (Ar)</label>
+            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 15000" />
+          </div>
+          <button type="button" class="btn btn-amber btn-full quick-add-btn">+ Ajouter sur la fiche</button>
+        </div>
       </div>
+
       <div class="card">
-        <span class="label">Total dépenses</span>
-        <strong id="kpiExpenses" class="value expense">-0 Ar</strong>
-        <small id="kpiExpenseBreakdown">Carb 0 · Repas 0 · Park 0 · Impr 0</small>
-      </div>
-      <div class="card highlight">
-        <span class="label">Net après dépenses</span>
-        <strong id="kpiNet" class="value net">0 Ar</strong>
-        <small id="kpiDriverShare">Ma part (60%): 0 Ar • Proprio (40%): 0 Ar</small>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>Saisie &amp; calcul automatique</h2>
-      <form id="entryForm" class="form-grid">
-        <div class="field">
-          <label for="entryDate">Date</label>
-          <input type="date" id="entryDate" required />
-        </div>
-
-        <div class="field">
-          <label for="indriveAmount">Course inDrive (+ Ar)</label>
-          <input type="number" id="indriveAmount" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="field">
-          <label for="surplusAmount">Surplus hors inDrive (+ Ar)</label>
-          <input type="number" id="surplusAmount" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="field">
-          <label for="catCarburant">Carburant (- Ar)</label>
-          <input type="number" id="catCarburant" class="exp-input" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="field">
-          <label for="catRepas">Repas (- Ar)</label>
-          <input type="number" id="catRepas" class="exp-input" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="field">
-          <label for="catParking">Parking (- Ar)</label>
-          <input type="number" id="catParking" class="exp-input" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="field">
-          <label for="catImprevu">Imprévu (- Ar)</label>
-          <input type="number" id="catImprevu" class="exp-input" min="0" step="100" placeholder="0" />
-        </div>
-
-        <div class="live-bar">
-          <span>Aperçu direct :</span>
-          <strong id="liveTotalCourses">Total: 0 Ar</strong>
-          <strong id="liveTotalExp" class="expense">Dépenses: -0 Ar</strong>
-          <strong id="liveNet" class="net">Net: 0 Ar</strong>
-        </div>
-
-        <button type="submit" id="saveBtn" class="btn-primary">Valider dans l'historique</button>
-      </form>
-    </section>
-
-    <section class="panel">
-      <h2>Répartition des dépenses (<span id="catPeriodLabel">Jour</span>)</h2>
-      <div id="categorySummary" class="cat-grid"></div>
-    </section>
-
-    <section class="panel">
-      <h2>Évolution (<span id="chartTitle">Jour</span>)</h2>
-      <canvas id="evolutionChart" height="190"></canvas>
-    </section>
-
-    <section class="panel history-panel">
-      <div class="panel-head">
-        <h2>Historique</h2>
-        <div class="actions-group">
-          <button id="exportPdfAllDaysBtn" type="button" class="btn-secondary-outline">PDF Tous les jours</button>
-          <button id="clearAllBtn" type="button" class="btn-danger-outline">Tout effacer</button>
+        <span class="card-header-tag tag-depense">3. Dépense</span>
+        <div class="quick-add-box" data-type="depense">
+          <div class="field">
+            <label>Catégorie de dépense</label>
+            <select class="expense-category">
+              <option value="repas">Repas</option>
+              <option value="parking">Parking</option>
+              <option value="imprevu">Imprévu</option>
+              <option value="carburant">Carburant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Montant dépense (Ar)</label>
+            <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 20000" />
+          </div>
+          <button type="button" class="btn btn-danger btn-full quick-add-btn">- Ajouter sur la fiche</button>
         </div>
       </div>
-      <ul id="historyList" class="history-list"></ul>
-    </section>
-  </main>
+    </div>
 
-  <script src="storage.js"></script>
-  <script src="calc.js"></script>
-  <script src="chart.js"></script>
-  <script src="app.js"></script>
+    <div class="card" id="pdf-report-card">
+      <div class="pdf-sheet-head">
+        <div>
+          <div class="stat-label" style="margin:0;">Relevé journalier — Tagawa Driver</div>
+          <div id="report-date-label" class="stat-sub">Date : —</div>
+        </div>
+        <div id="report-count-label" class="stat-sub">0 ligne(s)</div>
+      </div>
+
+      <table class="pdf-table">
+        <thead>
+          <tr>
+            <th>Heure</th>
+            <th>Rubrique</th>
+            <th class="num">Montant (Ar)</th>
+            <th class="num col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="pdf-rows"></tbody>
+      </table>
+
+      <div class="summary-strip">
+        <div class="summary-box">
+          <span>Total Courses inDrive</span>
+          <strong id="sum-indrive">0 Ar</strong>
+        </div>
+        <div class="summary-box">
+          <span>Total Surplus hors app</span>
+          <strong id="sum-surplus">0 Ar</strong>
+        </div>
+        <div class="summary-box">
+          <span>Total Dépenses</span>
+          <strong id="sum-depenses">0 Ar</strong>
+        </div>
+        <div class="summary-box">
+          <span>Net du jour</span>
+          <strong id="sum-net">0 Ar</strong>
+        </div>
+        <div class="summary-box">
+          <span id="label-ma-part">Ma part (60%)</span>
+          <strong id="sum-ma-part" style="color:#34d399;">0 Ar</strong>
+        </div>
+        <div class="summary-box">
+          <span id="label-proprio">Part propriétaire (40%)</span>
+          <strong id="sum-proprio">0 Ar</strong>
+        </div>
+      </div>
+
+      <div id="export-status"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const VALID_USER = "tagawa";
+      const VALID_PASS = "tagawa3441";
+
+      const loginScreen = document.getElementById("login-screen");
+      const appScreen = document.getElementById("app-screen");
+      const loginUser = document.getElementById("login-user");
+      const loginPass = document.getElementById("login-pass");
+      const loginError = document.getElementById("login-error");
+      const loginSubmit = document.getElementById("login-submit");
+      const logoutBtn = document.getElementById("logout-btn");
+      const dateInput = document.getElementById("selected-date");
+      const partInput = document.getElementById("part-percent");
+      const exportStatus = document.getElementById("export-status");
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      let entries = [];
+      let selectedDate = getTodayISO();
+      let partPercent = 60;
+
+      function readStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function writeStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function removeStorage(key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      function openAppScreen() {
+        loginScreen.style.display = "none";
+        appScreen.style.display = "block";
+        render();
+      }
+
+      function openLoginScreen() {
+        appScreen.style.display = "none";
+        loginScreen.style.display = "flex";
+      }
+
+      function checkCredentials() {
+        const u = (loginUser.value || "").trim();
+        const p = loginPass.value || "";
+
+        if (u === VALID_USER && p === VALID_PASS) {
+          writeStorage("tagawa_logged_in", "1");
+          loginError.textContent = "";
+          loginPass.value = "";
+          openAppScreen();
+        } else {
+          loginError.textContent = "Utilisateur ou mot de passe incorrect.";
+        }
+      }
+
+      loginSubmit.addEventListener("click", checkCredentials);
+      loginPass.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") checkCredentials();
+      });
+      loginUser.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") checkCredentials();
+      });
+
+      logoutBtn.addEventListener("click", function () {
+        removeStorage("tagawa_logged_in");
+        loginUser.value = "";
+        loginPass.value = "";
+        openLoginScreen();
+      });
+
+      const savedEntries = readStorage("tagawa_daily_entries_v1");
+      if (savedEntries) {
+        try {
+          const arr = JSON.parse(savedEntries);
+          if (Array.isArray(arr)) entries = arr;
+        } catch (e) {}
+      }
+
+      const savedPart = Number(readStorage("tagawa_part_v5"));
+      if (!isNaN(savedPart) && savedPart >= 0 && savedPart <= 100) {
+        partPercent = savedPart;
+      }
+
+      dateInput.value = selectedDate;
+      partInput.value = partPercent;
+
+      if (readStorage("tagawa_logged_in") === "1") {
+        openAppScreen();
+      } else {
+        openLoginScreen();
+      }
+
+      dateInput.addEventListener("change", function () {
+        selectedDate = dateInput.value || getTodayISO();
+        render();
+      });
+
+      partInput.addEventListener("change", function () {
+        let val = Number(partInput.value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > 100) val = 100;
+        partPercent = val;
+        partInput.value = val;
+        writeStorage("tagawa_part_v5", String(val));
+        render();
+      });
+
+      document.getElementById("theme-btn").addEventListener("click", function () {
+        document.body.classList.toggle("light");
+      });
+
+      function formatAr(n) {
+        return Math.round(n).toLocaleString("fr-FR") + " Ar";
+      }
+
+      function asciiNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ar";
+      }
+
+      function escapePdfText(str) {
+        const map = {
+          "é": "e", "è": "e", "ê": "e", "ë": "e",
+          "à": "a", "â": "a", "ä": "a",
+          "î": "i", "ï": "i",
+          "ô": "o", "ö": "o",
+          "ù": "u", "û": "u", "ü": "u",
+          "ç": "c",
+          "É": "E", "È": "E", "Ê": "E",
+          "À": "A", "Â": "A",
+          "Î": "I", "Ô": "O", "Ù": "U", "Ç": "C",
+          "—": "-", "–": "-"
+        };
+        return String(str || "")
+          .replace(/[^\x20-\x7E\u00C0-\u00FF]/g, "")
+          .replace(/[\u00C0-\u00FF]/g, function (ch) { return map[ch] || " "; })
+          .replace(/\\/g, "\\\\")
+          .replace(/\(/g, "\\(")
+          .replace(/\)/g, "\\)");
+      }
+
+      function getExpenseLabel(cat) {
+        if (cat === "repas") return "Depense - Repas";
+        if (cat === "parking") return "Depense - Parking";
+        if (cat === "imprevu") return "Depense - Imprevu";
+        if (cat === "carburant") return "Depense - Carburant";
+        return "Depense";
+      }
+
+      function formatDisplayDate(isoDay) {
+        const parts = (isoDay || "").split("-");
+        if (parts.length === 3) {
+          return parts[2] + "/" + parts[1] + "/" + parts[0];
+        }
+        return isoDay;
+      }
+
+      function buildDailyPdfBlob(dayEntries, totals) {
+        const lines = [];
+        lines.push("TAGAWA DRIVER - RELEVE JOURNALIER");
+        lines.push("Date : " + formatDisplayDate(selectedDate));
+        lines.push("------------------------------------------------------------");
+
+        if (dayEntries.length === 0) {
+          lines.push("Aucune operation enregistree pour cette date.");
+        } else {
+          dayEntries.forEach(function (item, idx) {
+            let label = "Course inDrive";
+            let sign = "+";
+            if (item.type === "surplus") {
+              label = "Surplus hors app";
+            } else if (item.type === "depense") {
+              label = getExpenseLabel(item.category);
+              sign = "-";
+            }
+            const rowText =
+              (idx + 1) + ". [" + (item.time || "--:--") + "] " + label + " : " + sign + asciiNum(item.amount);
+            lines.push(rowText);
+          });
+        }
+
+        lines.push("------------------------------------------------------------");
+        lines.push("Total Courses inDrive : " + asciiNum(totals.indriveTotal));
+        lines.push("Total Surplus hors app: " + asciiNum(totals.surplusTotal));
+        lines.push("Total Depenses        : " + asciiNum(totals.depensesTotal));
+        lines.push("Net du jour           : " + asciiNum(totals.netTotal));
+        lines.push("Ma part (" + partPercent + "%)      : " + asciiNum(totals.maPart));
+        lines.push("Part proprietaire (" + (100 - partPercent) + "%): " + asciiNum(totals.proprietaire));
+
+        const streamParts = ["BT", "/F1 11 Tf", "40 790 Td", "15 TL"];
+        lines.forEach(function (line, i) {
+          if (i === 0) {
+            streamParts.push("/F1 14 Tf");
+            streamParts.push("(" + escapePdfText(line) + ") Tj");
+            streamParts.push("/F1 10 Tf");
+          } else {
+            streamParts.push("T*");
+            streamParts.push("(" + escapePdfText(line) + ") Tj");
+          }
+        });
+        streamParts.push("ET");
+        const contentStream = streamParts.join("\n");
+
+        const objects = [
+          "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+          "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+          "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n",
+          "4 0 obj << /Length " + contentStream.length + " >>\nstream\n" + contentStream + "\nendstream\nendobj\n",
+          "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n"
+        ];
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        objects.forEach(function (obj) {
+          offsets.push(pdf.length);
+          pdf += obj;
+        });
+
+        const xrefStart = pdf.length;
+        pdf += "xref\n0 " + (objects.length + 1) + "\n";
+        pdf += "0000000000 65535 f \n";
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+        }
+        pdf += "trailer << /Size " + (objects.length + 1) + " /Root 1 0 R >>\n";
+        pdf += "startxref\n" + xrefStart + "\n%%EOF";
+
+        return new Blob([pdf], { type: "application/pdf" });
+      }
+
+      document.getElementById("pdf-btn").addEventListener("click", function () {
+        const dayEntries = entries.filter(function (item) {
+          return item.day === selectedDate;
+        });
+
+        let indriveTotal = 0;
+        let surplusTotal = 0;
+        let depensesTotal = 0;
+
+        dayEntries.forEach(function (item) {
+          const amt = Number(item.amount) || 0;
+          if (item.type === "indrive") indriveTotal += amt;
+          else if (item.type === "surplus") surplusTotal += amt;
+          else if (item.type === "depense") depensesTotal += amt;
+        });
+
+        const netTotal = indriveTotal + surplusTotal - depensesTotal;
+        const maPart = (netTotal * partPercent) / 100;
+        const proprietaire = netTotal - maPart;
+
+        try {
+          const blob = buildDailyPdfBlob(dayEntries, {
+            indriveTotal: indriveTotal,
+            surplusTotal: surplusTotal,
+            depensesTotal: depensesTotal,
+            netTotal: netTotal,
+            maPart: maPart,
+            proprietaire: proprietaire
+          });
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const fileName = "Tagawa-Driver-" + selectedDate + ".pdf";
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+
+          exportStatus.textContent = "PDF journalier généré : " + fileName;
+        } catch (err) {
+          exportStatus.textContent = "Ouverture de l'aperçu d'impression...";
+          window.print();
+        }
+      });
+
+      document.querySelectorAll(".quick-add-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const box = btn.closest(".quick-add-box");
+          if (!box) return;
+          const type = box.getAttribute("data-type");
+          const amountInput = box.querySelector(".quick-amount");
+          const catSelect = box.querySelector(".expense-category");
+          const amount = Number(amountInput.value);
+          const category = type === "depense" && catSelect ? catSelect.value : "";
+
+          if (!amount || amount <= 0) return;
+
+          const now = new Date();
+          const timeStr =
+            String(now.getHours()).padStart(2, "0") +
+            ":" +
+            String(now.getMinutes()).padStart(2, "0");
+
+          entries.push({
+            id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 7),
+            day: selectedDate,
+            time: timeStr,
+            type: type,
+            category: category,
+            amount: amount
+          });
+
+          writeStorage("tagawa_daily_entries_v1", JSON.stringify(entries));
+          amountInput.value = "";
+          render();
+        });
+      });
+
+      function render() {
+        const dayEntries = entries.filter(function (item) {
+          return item.day === selectedDate;
+        });
+
+        let indriveTotal = 0;
+        let surplusTotal = 0;
+        let depensesTotal = 0;
+
+        dayEntries.forEach(function (item) {
+          const amt = Number(item.amount) || 0;
+          if (item.type === "indrive") indriveTotal += amt;
+          else if (item.type === "surplus") surplusTotal += amt;
+          else if (item.type === "depense") depensesTotal += amt;
+        });
+
+        const netTotal = indriveTotal + surplusTotal - depensesTotal;
+        const maPart = (netTotal * partPercent) / 100;
+        const proprietaire = netTotal - maPart;
+        const proprioPercent = 100 - partPercent;
+
+        document.getElementById("report-date-label").textContent =
+          "Date : " + formatDisplayDate(selectedDate);
+        document.getElementById("report-count-label").textContent =
+          dayEntries.length + " ligne(s) enregistrée(s)";
+
+        document.getElementById("sum-indrive").textContent = formatAr(indriveTotal);
+        document.getElementById("sum-surplus").textContent = formatAr(surplusTotal);
+        document.getElementById("sum-depenses").textContent = formatAr(depensesTotal);
+        document.getElementById("sum-net").textContent = formatAr(netTotal);
+        document.getElementById("label-ma-part").textContent = "Ma part (" + partPercent + "%)";
+        document.getElementById("sum-ma-part").textContent = formatAr(maPart);
+        document.getElementById("label-proprio").textContent = "Part propriétaire (" + proprioPercent + "%)";
+        document.getElementById("sum-proprio").textContent = formatAr(proprietaire);
+
+        const tbody = document.getElementById("pdf-rows");
+        if (dayEntries.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="4" class="stat-sub">Aucune opération enregistrée pour cette date.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = dayEntries.map(function (item) {
+          let label = "Course inDrive";
+          let cls = "amount-indrive";
+          let sign = "+ ";
+
+          if (item.type === "surplus") {
+            label = "Surplus hors app";
+            cls = "amount-surplus";
+          } else if (item.type === "depense") {
+            label = getExpenseLabel(item.category).replace("Depense - ", "Dépense — ");
+            cls = "amount-depense";
+            sign = "- ";
+          }
+
+          return (
+            "<tr>" +
+              "<td>" + (item.time || "—") + "</td>" +
+              "<td>" + label + "</td>" +
+              '<td class="num ' + cls + '">' + sign + formatAr(item.amount) + "</td>" +
+              '<td class="num col-action">' +
+                '<button type="button" class="btn btn-danger delete-btn" data-id="' + item.id + '">Suppr.</button>' +
+              "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        tbody.querySelectorAll(".delete-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = String(btn.getAttribute("data-id"));
+            entries = entries.filter(function (x) { return String(x.id) !== id; });
+            writeStorage("tagawa_daily_entries_v1", JSON.stringify(entries));
+            render();
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
