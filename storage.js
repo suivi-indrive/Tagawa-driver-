@@ -1,34 +1,48 @@
-function downloadFile(content, filename, mimeType) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+import {
+  collection,
+  addDoc,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { db } from "./auth.js";
+
+export function subscribeEntries(onData, onError) {
+  return onSnapshot(
+    collection(db, "entries"),
+    function (snapshot) {
+      const list = [];
+      snapshot.forEach(function (d) {
+        list.push(Object.assign({ id: d.id }, d.data()));
+      });
+      list.sort(function (a, b) {
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+      onData(list);
+    },
+    function (err) {
+      if (onError) onError(err);
+    }
+  );
 }
 
-function exportEntriesJSON(entries) {
-  const payload = JSON.stringify(entries, null, 2);
-  downloadFile(payload, `indrive-suivi-${todayISO()}.json`, "application/json;charset=utf-8");
-}
-
-function exportEntriesCSV(entries) {
-  const header = "id;date;type;categorie;montant_ar";
-  const rows = entries.map((e) => {
-    const typeLabel = e.type === "indrive" ? "inDrive" : e.type === "surplus" ? "Surplus" : "Depense";
-    const cat = e.category || "";
-    return `${e.id};${e.date};${typeLabel};${cat};${e.amount}`;
+export function subscribeDriverPart(onPercent) {
+  return onSnapshot(doc(db, "settings", "driver_part"), function (snap) {
+    if (snap.exists() && typeof snap.data().percent === "number") {
+      onPercent(snap.data().percent);
+    }
   });
-  const csv = "\uFEFF" + [header, ...rows].join("\n");
-  downloadFile(csv, `indrive-suivi-${todayISO()}.csv`, "text/csv;charset=utf-8");
 }
-function todayISO() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+
+export function addEntryDoc(entry) {
+  return addDoc(collection(db, "entries"), entry);
+}
+
+export function deleteEntryDoc(id) {
+  return deleteDoc(doc(db, "entries", id));
+}
+
+export function saveDriverPartDoc(percent) {
+  return setDoc(doc(db, "settings", "driver_part"), { percent }, { merge: true });
 }

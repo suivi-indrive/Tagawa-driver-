@@ -1,42 +1,64 @@
-function computePeriodSummary(entries, period, ratio) {
-  const filtered = entries.filter((e) => isInCurrentPeriod(e.date, period));
+export function getTodayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + day;
+}
 
-  let indriveTotal = 0;
-  let indriveCount = 0;
-  let surplusTotal = 0;
-  let surplusCount = 0;
-  let totalExpenses = 0;
-  const byCategory = { Carburant: 0, Repas: 0, Parking: 0, Imprévu: 0 };
+export function formatAr(n) {
+  return Math.round(Number(n) || 0).toLocaleString("fr-FR") + " Ar";
+}
 
-  for (const item of filtered) {
-    if (item.type === "indrive") {
-      indriveTotal += item.amount;
-      indriveCount += 1;
-    } else if (item.type === "surplus") {
-      surplusTotal += item.amount;
-      surplusCount += 1;
-    } else {
-      totalExpenses += item.amount;
-      const cat = CATEGORIES.includes(item.category) ? item.category : "Imprévu";
-      byCategory[cat] += item.amount;
-    }
-  }
+export function getExpenseLabel(cat) {
+  if (cat === "repas") return "Repas";
+  if (cat === "parking") return "Parking";
+  if (cat === "imprevu") return "Imprévu";
+  if (cat === "carburant") return "Carburant";
+  return "Dépense";
+}
 
-  const totalCourses = indriveTotal + surplusTotal;
-  const net = totalCourses - totalExpenses;
-  const driverShare = (net * ratio) / 100;
-  const ownerShare = net - driverShare;
+export function formatDisplayDate(isoDay) {
+  const parts = (isoDay || "").split("-");
+  if (parts.length === 3) return parts[2] + "/" + parts[1] + "/" + parts[0];
+  return isoDay;
+}
 
-  return {
-    indriveTotal,
-    indriveCount,
-    surplusTotal,
-    surplusCount,
-    totalCourses,
-    totalExpenses,
-    byCategory,
-    net,
-    driverShare,
-    ownerShare
-  };
+export function computeDayTotals(dayList, partPercent = 60) {
+  let indrive = 0;
+  let surplus = 0;
+  let depenses = 0;
+
+  (dayList || []).forEach(function (item) {
+    const amt = Number(item.amount) || 0;
+    if (item.type === "indrive") indrive += amt;
+    else if (item.type === "surplus") surplus += amt;
+    else if (item.type === "depense") depenses += amt;
+  });
+
+  const net = indrive + surplus - depenses;
+  const maPart = (net * partPercent) / 100;
+  const proprietaire = net - maPart;
+
+  return { indrive, surplus, depenses, net, maPart, proprietaire };
+}
+
+export function groupByDay(entries, partPercent = 60) {
+  const byDayMap = {};
+  (entries || []).forEach(function (item) {
+    const d = item.day || getTodayISO();
+    if (!byDayMap[d]) byDayMap[d] = [];
+    byDayMap[d].push(item);
+  });
+
+  const sortedDays = Object.keys(byDayMap).sort().reverse();
+  let totalBeneficeTousJours = 0;
+
+  const days = sortedDays.map(function (d) {
+    const totals = computeDayTotals(byDayMap[d], partPercent);
+    totalBeneficeTousJours += totals.maPart;
+    return { day: d, totals };
+  });
+
+  return { days, totalBeneficeTousJours };
 }
