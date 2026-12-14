@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -8,72 +8,70 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body lang="fr">
+<body>
   <div id="auth-screen">
-    <form id="login-form" class="auth-card">
-      <h1 class="brand-title" style="margin-bottom:4px;">Connexion partagée</h1>
-      <div class="brand-sub" style="margin-bottom:16px;">Accès synchronisé chauffeur &amp; propriétaire</div>
+    <form class="auth-card" id="login-form">
+      <h1 class="brand-title" style="margin-bottom: 4px;">Connexion partagée</h1>
+      <p class="brand-sub" style="margin-bottom: 16px;">Accès synchronisé chauffeur &amp; propriétaire</p>
 
       <div class="field">
         <label for="auth-email">Adresse e-mail</label>
-        <input id="auth-email" type="email" required autocomplete="username" value="" placeholder="" />
+        <input type="email" id="auth-email" autocomplete="username" required />
       </div>
 
       <div class="field">
         <label for="auth-password">Mot de passe</label>
-        <input id="auth-password" type="password" required autocomplete="current-password" value="" placeholder="" />
+        <input type="password" id="auth-password" autocomplete="current-password" required />
       </div>
 
-      <button id="login-btn" type="submit" class="btn btn-primary btn-full">Se connecter</button>
-      <div id="auth-error" class="auth-error"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="login-btn">Se connecter</button>
+      <div class="auth-error" id="auth-error"></div>
     </form>
   </div>
 
   <div id="app-screen">
-    <div class="topbar">
+    <header class="topbar">
       <div>
         <h1 class="brand-title">Suivi Journalier</h1>
-        <div class="brand-sub" id="sync-status">Synchronisation en direct active</div>
+        <div class="brand-sub" id="sync-status">Connexion en cours...</div>
       </div>
       <div class="topbar-actions">
-        <button id="pdf-btn" type="button" class="btn btn-primary">Exporter PDF</button>
-        <button id="logout-btn" type="button" class="btn btn-secondary">Déconnexion</button>
+        <button type="button" class="btn btn-secondary" id="theme-btn">Couleur : Auto</button>
+        <button type="button" class="btn btn-blue" id="pdf-btn">PDF / Imprimer</button>
+        <button type="button" class="btn btn-danger" id="logout-btn">Déconnexion</button>
       </div>
-    </div>
+    </header>
 
-    <div class="hero-head">
+    <section class="hero-head">
       <h2 id="greeting-title">Bonjour</h2>
-      <p id="role-hint">Chaque ajout ou retrait est partagé en temps réel avec l'autre appareil connecté.</p>
-    </div>
+      <p id="role-hint">Synchronisation en temps réel via Cloud Firestore.</p>
+    </section>
 
-    <div class="controls-bar">
+    <section class="controls-bar">
       <div class="part-box">
-        <label for="selected-date">Journée du</label>
-        <input id="selected-date" type="date" />
+        <label for="selected-date">Date :</label>
+        <input type="date" id="selected-date" />
       </div>
 
       <div class="part-box">
-        <label for="part-percent">Ta part (%)</label>
-        <input id="part-percent" type="number" min="0" max="100" value="60" style="width:60px;" />
+        <label for="part-percent">Ta part (%) :</label>
+        <input type="number" id="part-percent" min="0" max="100" step="1" style="width: 68px;" />
       </div>
+    </section>
 
-      <button id="theme-btn" type="button" class="btn btn-secondary">Couleur : Auto</button>
-    </div>
-
-    <div class="grid-3 add-section">
+    <section class="grid-3 add-section">
       <div class="card">
         <div class="section-toggle-head">
-          <span class="card-header-tag tag-indrive">Courses inDrive</span>
-          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-indrive">+ Saisir</button>
+          <span class="card-header-tag tag-indrive">Course inDrive</span>
+          <button type="button" class="btn btn-blue toggle-section-btn" data-target="panel-indrive">+ Saisir</button>
         </div>
-        <div class="stat-label">Courses inDrive</div>
-        <div class="stat-sub">Montant encaissé sur l'application</div>
-
-        <div id="panel-indrive" class="section-form-panel">
+        <div class="stat-label">Recette application</div>
+        <div class="stat-sub">Ajoute une course payée via inDrive.</div>
+        <div class="section-form-panel" id="panel-indrive">
           <div class="quick-add-box" data-type="indrive">
             <div class="field">
               <label>Montant (Ar)</label>
-              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 12000" />
+              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 12000" />
             </div>
             <button type="button" class="btn btn-blue btn-full quick-add-btn">Ajouter la course</button>
           </div>
@@ -83,16 +81,15 @@
       <div class="card">
         <div class="section-toggle-head">
           <span class="card-header-tag tag-surplus">Surplus hors app</span>
-          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-surplus">+ Saisir</button>
+          <button type="button" class="btn btn-amber toggle-section-btn" data-target="panel-surplus">+ Saisir</button>
         </div>
-        <div class="stat-label">Surplus hors app</div>
-        <div class="stat-sub">Course directe ou pourboire</div>
-
-        <div id="panel-surplus" class="section-form-panel">
+        <div class="stat-label">Course directe / extra</div>
+        <div class="stat-sub">Ajoute un surplus encaissé hors application.</div>
+        <div class="section-form-panel" id="panel-surplus">
           <div class="quick-add-box" data-type="surplus">
             <div class="field">
               <label>Montant (Ar)</label>
-              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 15000" />
+              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 5000" />
             </div>
             <button type="button" class="btn btn-amber btn-full quick-add-btn">Ajouter le surplus</button>
           </div>
@@ -101,49 +98,48 @@
 
       <div class="card">
         <div class="section-toggle-head">
-          <span class="card-header-tag tag-depense">Dépenses</span>
-          <button type="button" class="btn btn-secondary toggle-section-btn" data-target="panel-depense">+ Saisir</button>
+          <span class="card-header-tag tag-depense">Dépense</span>
+          <button type="button" class="btn btn-danger toggle-section-btn" data-target="panel-depense">+ Saisir</button>
         </div>
-        <div class="stat-label">Dépenses du jour</div>
-        <div class="stat-sub">Repas, parking, imprévu ou carburant</div>
-
-        <div id="panel-depense" class="section-form-panel">
+        <div class="stat-label">Frais de la journée</div>
+        <div class="stat-sub">Carburant, repas, parking ou imprévu.</div>
+        <div class="section-form-panel" id="panel-depense">
           <div class="quick-add-box" data-type="depense">
             <div class="field">
-              <label>Catégorie de dépense</label>
+              <label>Catégorie</label>
               <select class="expense-category">
+                <option value="carburant">Carburant</option>
                 <option value="repas">Repas</option>
                 <option value="parking">Parking</option>
                 <option value="imprevu">Imprévu</option>
-                <option value="carburant">Carburant</option>
               </select>
             </div>
             <div class="field">
               <label>Montant (Ar)</label>
-              <input type="number" min="1" step="any" class="quick-amount" placeholder="Ex : 20000" />
+              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 8000" />
             </div>
             <button type="button" class="btn btn-danger btn-full quick-add-btn">Ajouter la dépense</button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card" id="pdf-report-card">
+    <section class="card">
       <div class="pdf-sheet-head">
         <div>
-          <div class="stat-label" style="margin:0;">Fiche du jour prête pour le PDF</div>
-          <div id="report-date-label" class="stat-sub">Journée : —</div>
+          <strong id="report-date-label">Journée</strong>
+          <div class="stat-sub" id="report-count-label">0 ligne ajoutée</div>
         </div>
-        <div id="report-count-label" class="stat-sub">0 ligne ajoutée</div>
+        <div id="export-status"></div>
       </div>
 
       <table class="pdf-table">
         <thead>
           <tr>
             <th>Heure</th>
-            <th>Détail</th>
+            <th>Libellé</th>
             <th class="num">Montant</th>
-            <th class="num col-action">Retirer</th>
+            <th class="num col-action">Action</th>
           </tr>
         </thead>
         <tbody id="pdf-rows"></tbody>
@@ -163,30 +159,28 @@
           <strong id="sum-depenses">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span>Net de la journée</span>
+          <span>Net journée</span>
           <strong id="sum-net">0 Ar</strong>
         </div>
         <div class="summary-box">
           <span id="label-ma-part">Ta part (60%)</span>
-          <strong id="sum-ma-part" style="color:var(--accent);">0 Ar</strong>
+          <strong id="sum-ma-part">0 Ar</strong>
         </div>
         <div class="summary-box">
           <span id="label-proprio">Part propriétaire (40%)</span>
           <strong id="sum-proprio">0 Ar</strong>
         </div>
         <div class="summary-box">
-          <span>Total bénéfice tous les jours</span>
-          <strong id="sum-total-benefice" style="color:var(--accent);">0 Ar</strong>
+          <span>Cumul ta part</span>
+          <strong id="sum-total-benefice">0 Ar</strong>
         </div>
       </div>
 
       <div class="daily-profit-history">
-        <div class="daily-profit-title">Bénéfice par jour enregistré</div>
-        <div id="daily-profit-list" class="daily-profit-list"></div>
+        <div class="daily-profit-title">Historique journalier (ta part)</div>
+        <div class="daily-profit-list" id="daily-profit-list"></div>
       </div>
-
-      <div id="export-status"></div>
-    </div>
+    </section>
   </div>
 
   <script type="module" src="./app.js"></script>

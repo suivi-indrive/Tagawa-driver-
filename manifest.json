@@ -1,23 +1,10 @@
 {
-  "name": "Suivi Chauffeur inDrive",
-  "short_name": "Suivi inDrive",
-  "description": "Suivi des courses inDrive, surplus, dépenses, part chauffeur/propriétaire et rapports PDF.",
-  "start_url": "./",
+  "name": "Suivi Journalier & Partage Ariary",
+  "short_name": "Suivi Chauffeur",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "lang": "fr"
 }
