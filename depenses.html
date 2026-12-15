@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Dépenses</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Phase 4 — Dépenses</p>
+      <h1>Enregistrer une dépense</h1>
+      <p class="subtitle">
+        Ajoutez vos dépenses journalières en Ariary par catégorie pour calculer automatiquement le bénéfice net.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html" class="active">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+      </nav>
+
+      <form id="depense-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="depense-date">Date</label>
+          <input id="depense-date" name="date" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="depense-categorie">Catégorie</label>
+          <select id="depense-categorie" name="categorie" required>
+            <option value="Carburant">Carburant</option>
+            <option value="Repas">Repas</option>
+            <option value="Parking">Parking</option>
+            <option value="Imprévu">Imprévu</option>
+            <option value="Autres">Autres</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="depense-montant">Montant (Ar)</label>
+          <input
+            id="depense-montant"
+            name="montant"
+            type="number"
+            min="1"
+            step="100"
+            inputmode="numeric"
+            placeholder="Ex. : 15000"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="depense-note">Détail / commentaire (optionnel)</label>
+          <input
+            id="depense-note"
+            name="note"
+            type="text"
+            placeholder="Ex. : Essence, déjeuner, stationnement"
+          />
+        </div>
+
+        <p id="depense-feedback" class="error-text" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+          <button id="btn-save-depense" type="submit" class="btn btn-primary">Ajouter la dépense</button>
+          <a href="./dashboard.html" class="btn btn-secondary">Retour au tableau de bord</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Dépenses de la journée sélectionnée</h2>
+      <p id="depense-total-summary" class="muted">Chargement...</p>
+      <div id="depense-list" class="feature-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/depenses.js"></script>
+</body>
+</html>

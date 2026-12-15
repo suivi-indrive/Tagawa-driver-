@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Calendrier</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Calendrier</p>
+      <h1>Calendrier d'activité</h1>
+      <p class="subtitle">
+        Repérez vos journées enregistrées mois par mois et accédez rapidement à la saisie ou au détail d'une date.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html" class="active">Calendrier</a>
+      </nav>
+
+      <div class="toolbar">
+        <button id="btn-prev-month" type="button" class="btn btn-secondary">Mois préc.</button>
+        <strong id="calendar-month-label" style="flex: 1; text-align: center;">Chargement...</strong>
+        <button id="btn-next-month" type="button" class="btn btn-secondary">Mois suiv.</button>
+      </div>
+
+      <p id="calendar-status" class="muted">Initialisation...</p>
+      <p id="calendar-feedback" class="error-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <div
+        id="calendar-weekdays"
+        style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-bottom: 8px;"
+      >
+        <small>Lun</small>
+        <small>Mar</small>
+        <small>Mer</small>
+        <small>Jeu</small>
+        <small>Ven</small>
+        <small>Sam</small>
+        <small>Dim</small>
+      </div>
+
+      <div
+        id="calendar-grid"
+        style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;"
+      ></div>
+    </section>
+
+    <section class="card">
+      <h2 id="selected-day-title">Journée sélectionnée</h2>
+      <p id="selected-day-summary" class="muted">Sélectionnez un jour sur le calendrier.</p>
+      <p id="selected-day-shares" class="muted"></p>
+      <div class="actions">
+        <a id="link-day-recette" href="./recettes.html" class="btn btn-primary">+ / Modifier recette</a>
+        <a id="link-day-depense" href="./depenses.html" class="btn btn-secondary">+ / Modifier dépense</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/calendrier.js"></script>
+</body>
+</html>

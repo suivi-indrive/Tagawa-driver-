@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Rapports PDF</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    @media print {
+      .topbar,
+      .nav-links,
+      .toolbar,
+      .actions,
+      #btn-logout-top,
+      #btn-print-pdf {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Rapports PDF</p>
+      <h1>Rapports &amp; Export PDF</h1>
+      <p class="subtitle">
+        Préparez un rapport clair des recettes, dépenses, bénéfices nets et parts 40 % / 60 % à exporter en PDF.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+        <a href="./comparatif.html">Comparatif</a>
+        <a href="./rapports-pdf.html" class="active">Rapports PDF</a>
+      </nav>
+
+      <div class="toolbar">
+        <label for="report-period">Période</label>
+        <select id="report-period">
+          <option value="month">Mois sélectionné</option>
+          <option value="week">Semaine (date réf.)</option>
+          <option value="day">Jour précis</option>
+          <option value="all">Tout l'historique</option>
+        </select>
+
+        <input id="report-month" type="month" />
+        <input id="report-date" type="date" style="display: none;" />
+      </div>
+
+      <div class="actions">
+        <button id="btn-print-pdf" type="button" class="btn btn-primary">Exporter / Imprimer PDF</button>
+      </div>
+
+      <p id="report-status" class="muted">Initialisation...</p>
+      <p id="report-feedback" class="error-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="printable-report">
+      <h2 id="report-title">Rapport financier</h2>
+      <p id="report-period-label" class="muted"></p>
+      <p id="report-totals" class="muted">Recettes : 0 Ar • Dépenses : 0 Ar • Net : 0 Ar</p>
+      <p id="report-shares" class="muted">Chauffeur (40 %) : 0 Ar • Propriétaire (60 %) : 0 Ar</p>
+      <div id="report-lines"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/rapports-pdf.js"></script>
+</body>
+</html>

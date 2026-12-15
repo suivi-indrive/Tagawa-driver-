@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Recettes</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Phase 3 — Recettes</p>
+      <h1>Enregistrer une recette</h1>
+      <p class="subtitle">
+        Saisissez le montant total gagné en Ariary pour la journée sélectionnée.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html" class="active">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+      </nav>
+
+      <form id="recette-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="recette-date">Date</label>
+          <input id="recette-date" name="date" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="recette-montant">Montant total de la journée (Ar)</label>
+          <input
+            id="recette-montant"
+            name="montant"
+            type="number"
+            min="0"
+            step="100"
+            inputmode="numeric"
+            placeholder="Ex. : 65000"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="recette-note">Note / commentaire (optionnel)</label>
+          <input
+            id="recette-note"
+            name="note"
+            type="text"
+            placeholder="Ex. : Journée normale, courses Antananarivo"
+          />
+        </div>
+
+        <p id="recette-feedback" class="error-text" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+          <button id="btn-save-recette" type="submit" class="btn btn-primary">Enregistrer la recette</button>
+          <a href="./dashboard.html" class="btn btn-secondary">Retour au tableau de bord</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Recette enregistrée pour cette date</h2>
+      <p id="recette-current-summary" class="muted">Chargement...</p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/recettes.js"></script>
+</body>
+</html>

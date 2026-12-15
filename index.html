@@ -1,188 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090e1a" />
-  <title>Suivi Journalier &amp; Partage Ariary — Cloud</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Accueil</title>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body>
-  <div id="auth-screen">
-    <form class="auth-card" id="login-form">
-      <h1 class="brand-title" style="margin-bottom: 4px;">Connexion partagée</h1>
-      <p class="brand-sub" style="margin-bottom: 16px;">Accès synchronisé chauffeur &amp; propriétaire</p>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <nav class="nav-actions">
+      <a href="./login.html" class="btn btn-primary">Connexion</a>
+    </nav>
+  </header>
 
-      <div class="field">
-        <label for="auth-email">Adresse e-mail</label>
-        <input type="email" id="auth-email" autocomplete="username" required />
-      </div>
-
-      <div class="field">
-        <label for="auth-password">Mot de passe</label>
-        <input type="password" id="auth-password" autocomplete="current-password" required />
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-full" id="login-btn">Se connecter</button>
-      <div class="auth-error" id="auth-error"></div>
-    </form>
-  </div>
-
-  <div id="app-screen">
-    <header class="topbar">
-      <div>
-        <h1 class="brand-title">Suivi Journalier</h1>
-        <div class="brand-sub" id="sync-status">Connexion en cours...</div>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-secondary" id="theme-btn">Couleur : Auto</button>
-        <button type="button" class="btn btn-blue" id="pdf-btn">PDF / Imprimer</button>
-        <button type="button" class="btn btn-danger" id="logout-btn">Déconnexion</button>
-      </div>
-    </header>
-
-    <section class="hero-head">
-      <h2 id="greeting-title">Bonjour</h2>
-      <p id="role-hint">Synchronisation en temps réel via Cloud Firestore.</p>
+  <main class="container">
+    <section class="card hero-card">
+      <p class="eyebrow">Suivi de travail</p>
+      <h1>Suivi journalier chauffeur &amp; propriétaire</h1>
+      <p class="subtitle">
+        Enregistrez vos recettes et dépenses du jour, suivez le bénéfice net et visualisez le partage 40 % chauffeur / 60 % propriétaire en toute simplicité.
+      </p>
     </section>
-
-    <section class="controls-bar">
-      <div class="part-box">
-        <label for="selected-date">Date :</label>
-        <input type="date" id="selected-date" />
-      </div>
-
-      <div class="part-box">
-        <label for="part-percent">Ta part (%) :</label>
-        <input type="number" id="part-percent" min="0" max="100" step="1" style="width: 68px;" />
-      </div>
-    </section>
-
-    <section class="grid-3 add-section">
-      <div class="card">
-        <div class="section-toggle-head">
-          <span class="card-header-tag tag-indrive">Course inDrive</span>
-          <button type="button" class="btn btn-blue toggle-section-btn" data-target="panel-indrive">+ Saisir</button>
-        </div>
-        <div class="stat-label">Recette application</div>
-        <div class="stat-sub">Ajoute une course payée via inDrive.</div>
-        <div class="section-form-panel" id="panel-indrive">
-          <div class="quick-add-box" data-type="indrive">
-            <div class="field">
-              <label>Montant (Ar)</label>
-              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 12000" />
-            </div>
-            <button type="button" class="btn btn-blue btn-full quick-add-btn">Ajouter la course</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-toggle-head">
-          <span class="card-header-tag tag-surplus">Surplus hors app</span>
-          <button type="button" class="btn btn-amber toggle-section-btn" data-target="panel-surplus">+ Saisir</button>
-        </div>
-        <div class="stat-label">Course directe / extra</div>
-        <div class="stat-sub">Ajoute un surplus encaissé hors application.</div>
-        <div class="section-form-panel" id="panel-surplus">
-          <div class="quick-add-box" data-type="surplus">
-            <div class="field">
-              <label>Montant (Ar)</label>
-              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 5000" />
-            </div>
-            <button type="button" class="btn btn-amber btn-full quick-add-btn">Ajouter le surplus</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-toggle-head">
-          <span class="card-header-tag tag-depense">Dépense</span>
-          <button type="button" class="btn btn-danger toggle-section-btn" data-target="panel-depense">+ Saisir</button>
-        </div>
-        <div class="stat-label">Frais de la journée</div>
-        <div class="stat-sub">Carburant, repas, parking ou imprévu.</div>
-        <div class="section-form-panel" id="panel-depense">
-          <div class="quick-add-box" data-type="depense">
-            <div class="field">
-              <label>Catégorie</label>
-              <select class="expense-category">
-                <option value="carburant">Carburant</option>
-                <option value="repas">Repas</option>
-                <option value="parking">Parking</option>
-                <option value="imprevu">Imprévu</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Montant (Ar)</label>
-              <input type="number" class="quick-amount" min="0" step="100" placeholder="Ex. 8000" />
-            </div>
-            <button type="button" class="btn btn-danger btn-full quick-add-btn">Ajouter la dépense</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="pdf-sheet-head">
-        <div>
-          <strong id="report-date-label">Journée</strong>
-          <div class="stat-sub" id="report-count-label">0 ligne ajoutée</div>
-        </div>
-        <div id="export-status"></div>
-      </div>
-
-      <table class="pdf-table">
-        <thead>
-          <tr>
-            <th>Heure</th>
-            <th>Libellé</th>
-            <th class="num">Montant</th>
-            <th class="num col-action">Action</th>
-          </tr>
-        </thead>
-        <tbody id="pdf-rows"></tbody>
-      </table>
-
-      <div class="summary-strip">
-        <div class="summary-box">
-          <span>Courses inDrive</span>
-          <strong id="sum-indrive">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span>Surplus hors app</span>
-          <strong id="sum-surplus">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span>Dépenses</span>
-          <strong id="sum-depenses">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span>Net journée</span>
-          <strong id="sum-net">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span id="label-ma-part">Ta part (60%)</span>
-          <strong id="sum-ma-part">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span id="label-proprio">Part propriétaire (40%)</span>
-          <strong id="sum-proprio">0 Ar</strong>
-        </div>
-        <div class="summary-box">
-          <span>Cumul ta part</span>
-          <strong id="sum-total-benefice">0 Ar</strong>
-        </div>
-      </div>
-
-      <div class="daily-profit-history">
-        <div class="daily-profit-title">Historique journalier (ta part)</div>
-        <div class="daily-profit-list" id="daily-profit-list"></div>
-      </div>
-    </section>
-  </div>
-
-  <script type="module" src="./app.js"></script>
+  </main>
 </body>
 </html>

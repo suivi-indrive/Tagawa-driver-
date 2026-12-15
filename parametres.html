@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Paramètres</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Paramètres</p>
+      <h1>Paramètres de répartition</h1>
+      <p class="subtitle">
+        Configurez le partage des bénéfices nets entre chauffeur et propriétaire (par défaut 40 % / 60 %).
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+        <a href="./comparatif.html">Comparatif</a>
+        <a href="./rapports-pdf.html">Rapports PDF</a>
+        <a href="./parametres.html" class="active">Paramètres</a>
+      </nav>
+
+      <form id="parametres-form">
+        <div class="field">
+          <label for="part-chauffeur-pct">Part chauffeur (%)</label>
+          <input id="part-chauffeur-pct" type="number" min="0" max="100" step="1" value="40" required />
+        </div>
+
+        <div class="field">
+          <label for="part-proprietaire-pct">Part propriétaire (%)</label>
+          <input id="part-proprietaire-pct" type="number" min="0" max="100" step="1" value="60" readonly />
+        </div>
+
+        <div class="field">
+          <label for="vehicule-label">Véhicule / Note (optionnel)</label>
+          <input id="vehicule-label" type="text" placeholder="Ex. Renault Scénic 1 — Split 40/60" />
+        </div>
+
+        <div class="actions">
+          <button id="btn-save-params" type="submit" class="btn btn-primary">Enregistrer</button>
+          <button id="btn-reset-params" type="button" class="btn btn-secondary">Réinitialiser (40 / 60)</button>
+        </div>
+      </form>
+
+      <p id="params-status" class="muted">Initialisation...</p>
+      <p id="params-feedback" class="error-text" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/parametres.js"></script>
+</body>
+</html>

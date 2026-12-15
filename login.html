@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Connexion</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <main class="container">
+    <section class="card hero-card">
+      <p class="eyebrow">INDRIVE TRACKER</p>
+      <h1>Connexion</h1>
+      <p class="subtitle">
+        Saisissez votre adresse e-mail et votre mot de passe pour ouvrir le tableau de bord.
+      </p>
+    </section>
+
+    <section class="card">
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="login-email">Adresse e-mail</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="exemple@email.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Mot de passe</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <p id="auth-error" class="error-text" role="alert"></p>
+
+        <div class="actions">
+          <button id="btn-login" type="submit" class="btn btn-primary">Se connecter</button>
+          <button id="btn-register" type="button" class="btn btn-secondary">Créer un compte</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

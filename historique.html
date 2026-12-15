@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Historique</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Historique</p>
+      <h1>Historique des journées</h1>
+      <p class="subtitle">
+        Consultez vos journées enregistrées, filtrez par date, semaine ou mois et vérifiez la répartition 40 % / 60 %.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html" class="active">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+      </nav>
+
+      <div class="toolbar">
+        <label for="filter-mode">Filtre</label>
+        <select id="filter-mode">
+          <option value="all">Tout l'historique</option>
+          <option value="day">Par date</option>
+          <option value="week">Semaine (lun–dim)</option>
+          <option value="month">Par mois</option>
+        </select>
+
+        <input id="filter-date" type="date" style="display: none;" />
+        <input id="filter-month" type="month" style="display: none;" />
+        <button id="btn-reset-filter" type="button" class="btn btn-secondary">Réinitialiser</button>
+      </div>
+
+      <p id="historique-summary" class="muted">Initialisation...</p>
+      <p id="historique-feedback" class="error-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Synthèse</h2>
+      <p id="historique-totals" class="muted">Recettes : 0 Ar • Dépenses : 0 Ar • Bénéfice net : 0 Ar</p>
+      <p id="historique-shares" class="muted">Chauffeur (40 %) : 0 Ar • Propriétaire (60 %) : 0 Ar</p>
+    </section>
+
+    <section id="historique-list" class="feature-list"></section>
+  </main>
+
+  <script type="module" src="./js/historique.js"></script>
+</body>
+</html>

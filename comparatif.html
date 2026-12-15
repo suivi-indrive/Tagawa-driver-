@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070c16" />
+  <title>INDRIVE TRACKER — Comparatif</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-dark text-light">
+  <header class="topbar">
+    <div class="brand">INDRIVE TRACKER</div>
+    <button id="btn-logout-top" type="button" class="btn btn-secondary">Déconnexion</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">Comparatif</p>
+      <h1>Comparatif des performances</h1>
+      <p class="subtitle">
+        Comparez deux périodes pour suivre l'évolution des recettes, dépenses, bénéfices nets et parts 40 % / 60 %.
+      </p>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./dashboard.html">Tableau de bord</a>
+        <a href="./recettes.html">Recettes</a>
+        <a href="./depenses.html">Dépenses</a>
+        <a href="./historique.html">Historique</a>
+        <a href="./calendrier.html">Calendrier</a>
+        <a href="./comparatif.html" class="active">Comparatif</a>
+      </nav>
+
+      <div class="toolbar">
+        <label for="compare-preset">Mode</label>
+        <select id="compare-preset">
+          <option value="month">Mois (Mois actuel vs Mois précédent)</option>
+          <option value="week">Semaine (Semaine actuelle vs Semaine précédente)</option>
+          <option value="custom-month">Deux mois au choix</option>
+        </select>
+      </div>
+
+      <div id="custom-months-row" class="toolbar" style="display: none;">
+        <label for="month-a">Mois A</label>
+        <input id="month-a" type="month" />
+        <label for="month-b">Mois B</label>
+        <input id="month-b" type="month" />
+      </div>
+
+      <p id="comparatif-status" class="muted">Initialisation...</p>
+      <p id="comparatif-feedback" class="error-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="label-period-a">Période A</h2>
+      <p id="stats-period-a" class="muted">Recettes : 0 Ar • Dépenses : 0 Ar • Net : 0 Ar</p>
+      <p id="shares-period-a" class="muted">Chauffeur (40 %) : 0 Ar • Propriétaire (60 %) : 0 Ar</p>
+    </section>
+
+    <section class="card">
+      <h2 id="label-period-b">Période B</h2>
+      <p id="stats-period-b" class="muted">Recettes : 0 Ar • Dépenses : 0 Ar • Net : 0 Ar</p>
+      <p id="shares-period-b" class="muted">Chauffeur (40 %) : 0 Ar • Propriétaire (60 %) : 0 Ar</p>
+    </section>
+
+    <section class="card">
+      <h2>Écart (B par rapport à A)</h2>
+      <p id="diff-recettes" class="muted">Recettes : 0 Ar (0 %)</p>
+      <p id="diff-depenses" class="muted">Dépenses : 0 Ar (0 %)</p>
+      <p id="diff-net" class="muted">Bénéfice net : 0 Ar (0 %)</p>
+      <p id="diff-shares" class="muted">Chauffeur (40 %) : 0 Ar • Propriétaire (60 %) : 0 Ar</p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/comparatif.js"></script>
+</body>
+</html>
